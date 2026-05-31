@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
+﻿<!DOCTYPE html>
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Faceless Factory</title>
-  <meta name="description" content="Privacy Policy for Faceless Factory - AI content publishing tool. Learn how we collect, use, and protect your data." />
+  <title>Privacy Policy — Người Tỉnh Thức</title>
+  <meta name="description" content="Privacy Policy for Người Tỉnh Thức - professional content publishing platform. Learn how we collect, use, and protect your data." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -53,19 +53,31 @@
     .layout {
       display: grid; grid-template-columns: 240px 1fr; gap: 48px;
       max-width: 1100px; margin: 0 auto; padding: 60px clamp(16px,5vw,48px);
+      align-items: start;
     }
-    @media (max-width: 768px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } }
 
-    .sidebar { position: sticky; top: 80px; align-self: start; }
+    .sidebar {
+      position: sticky; top: 80px; align-self: start;
+      max-height: calc(100vh - 100px); overflow-y: auto;
+      z-index: 10;
+      background: var(--bg); border-radius: var(--radius);
+      padding: 20px; border: 1px solid var(--border);
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
     .sidebar-title { font-size: 0.72rem; font-weight: 700; color: var(--muted2); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
     .sidebar nav a {
-      display: block; padding: 8px 12px; border-radius: 8px;
-      text-decoration: none; color: var(--muted); font-size: 0.82rem;
-      transition: all .2s; border-left: 2px solid transparent; margin-bottom: 2px;
+      display: block; padding: 7px 10px; border-radius: 8px;
+      text-decoration: none; color: var(--muted); font-size: 0.8rem;
+      transition: all .2s; border-left: 2px solid transparent; margin-bottom: 1px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .sidebar nav a:hover { color: var(--text); background: var(--bg3); border-left-color: var(--accent2); }
 
-    .content section { margin-bottom: 52px; scroll-margin-top: 80px; }
+    .content section { margin-bottom: 52px; scroll-margin-top: 100px; }
+    .content { min-width: 0; }
     .content h2 {
       font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 16px;
       padding-bottom: 10px; border-bottom: 1px solid var(--border);
@@ -117,18 +129,19 @@
 <body>
 
 <nav>
-  <a class="logo" href="index.html"><div class="logo-icon">🏭</div> Faceless Factory</a>
+  <a class="logo" href="index.html"><div class="logo-icon">💡</div> Người Tỉnh Thức</a>
   <div class="nav-links">
     <a href="index.html">Home</a>
     <a href="privacy.html" class="active">Privacy Policy</a>
     <a href="terms.html">Terms of Service</a>
+    <a href="deletion.html" style="color:#fca5a5">🗑️ Data Deletion</a>
   </div>
 </nav>
 
 <div class="hero-banner">
   <div class="label">Legal</div>
   <h1>Privacy Policy</h1>
-  <p>We are committed to protecting your privacy. This policy explains what data we collect, how we use it, and your rights as a user of Faceless Factory.</p>
+  <p>We are committed to protecting your privacy. This policy explains what data we collect, how we use it, and your rights as a user of Người Tỉnh Thức.</p>
   <div class="effective-date">📅 Effective Date: January 1, 2025 &nbsp;|&nbsp; Last Updated: May 14, 2025</div>
 </div>
 
@@ -146,11 +159,12 @@
       <a href="#data-storage">6. Data Storage & Security</a>
       <a href="#data-sharing">7. Data Sharing</a>
       <a href="#user-rights">8. Your Rights</a>
-      <a href="#retention">9. Data Retention</a>
-      <a href="#children">10. Children's Privacy</a>
-      <a href="#cookies">11. Cookies</a>
-      <a href="#changes">12. Policy Changes</a>
-      <a href="#contact">13. Contact Us</a>
+      <a href="#data-deletion" style="color:#fca5a5">9. 🗑️ Data Deletion (Meta)</a>
+      <a href="#retention">10. Data Retention</a>
+      <a href="#children">11. Children's Privacy</a>
+      <a href="#cookies">12. Cookies</a>
+      <a href="#changes">13. Policy Changes</a>
+      <a href="#contact">14. Contact Us</a>
     </nav>
   </aside>
 
@@ -159,8 +173,8 @@
 
     <section id="overview">
       <h2><span class="sec-num">1</span> Overview</h2>
-      <p>Faceless Factory ("we," "our," or "us") operates an automated AI content publishing application ("Application"). This Privacy Policy describes how we collect, use, disclose, and safeguard your information when you use our Application.</p>
-      <p>By using Faceless Factory, you consent to the data practices described in this policy. If you do not agree, please discontinue use of the Application.</p>
+      <p>Người Tỉnh Thức ("we," "our," or "us") operates a professional content publishing platform ("Platform"). We create and distribute expert-curated video content across social media platforms including TikTok, YouTube, Instagram, and Facebook. This Privacy Policy describes how we collect, use, disclose, and safeguard your information when you use our Platform.</p>
+      <p>By using Người Tỉnh Thức, you consent to the data practices described in this policy. If you do not agree, please discontinue use of the Platform.</p>
       <div class="info-card highlight">
         <div class="ic-title">Key Commitment</div>
         <p style="margin:0;font-size:0.9rem;color:var(--muted)"><strong>We do not sell your personal data.</strong> We do not sell, trade, or rent your personal information to third parties for their marketing purposes.</p>
@@ -172,13 +186,13 @@
 
       <h3>2.1 Information You Provide Directly</h3>
       <ul>
-        <li><strong>Account credentials</strong>: Email address when you register</li>
-        <li><strong>Configuration data</strong>: Content niche, posting schedule, platform preferences</li>
-        <li><strong>API keys</strong>: Encrypted credentials for AI services you choose to connect</li>
+        <li><strong>Account credentials</strong>: Email address when you register or contact us</li>
+        <li><strong>Configuration data</strong>: Content scheduling preferences, platform settings, posting schedule</li>
+        <li><strong>Communication data</strong>: Messages sent to us via email or contact forms</li>
       </ul>
 
       <h3>2.2 Information Collected Through Platform OAuth</h3>
-      <p>When you authorize Faceless Factory to connect to social media platforms (TikTok, YouTube, Instagram, Facebook), we receive:</p>
+      <p>When you authorize Người Tỉnh Thức to connect to social media platforms (TikTok, YouTube, Instagram, Facebook), we receive:</p>
       <table>
         <thead><tr><th>Platform</th><th>Data Received</th><th>Purpose</th></tr></thead>
         <tbody>
@@ -202,13 +216,11 @@
       <h2><span class="sec-num">3</span> How We Use Your Information</h2>
       <p>We use collected information for the following purposes:</p>
       <ul>
-        <li><strong>Service delivery</strong>: Authenticate your accounts and publish content to connected platforms</li>
-        <li><strong>Content generation</strong>: Generate AI scripts and thumbnails based on your niche preferences</li>
-        <li><strong>Scheduling</strong>: Post content at optimal times configured by you</li>
-        <li><strong>Analytics</strong>: Retrieve and display performance metrics from your connected platforms</li>
-        <li><strong>Optimization</strong>: Improve AI-generated content quality based on performance data</li>
-        <li><strong>Security</strong>: Detect and prevent unauthorized access or abuse</li>
-        <li><strong>Communication</strong>: Send operational notifications (publish success/failure, token expiry)</li>
+        <li><strong>Service delivery</strong>: Authenticate your accounts and publish our editorial content to connected platforms on schedule</li>
+        <li><strong>Content scheduling</strong>: Manage publishing timelines and platform-specific formatting for our professionally produced videos</li>
+        <li><strong>Analytics</strong>: Retrieve and review performance metrics from our connected platform accounts to improve content strategy</li>
+        <li><strong>Security</strong>: Detect and prevent unauthorized access or misuse of our publishing tools</li>
+        <li><strong>Communication</strong>: Respond to inquiries and send operational notifications</li>
         <li><strong>Legal compliance</strong>: Comply with applicable laws and platform terms of service</li>
       </ul>
       <p>We do <strong>not</strong> use your data for targeted advertising or sell it to data brokers.</p>
@@ -222,36 +234,33 @@
       </div>
       <h3>4.1 Data We Access via TikTok API</h3>
       <ul>
-        <li><strong>Access tokens</strong>: OAuth tokens used to authenticate API requests on your behalf</li>
-        <li><strong>Basic profile info</strong>: TikTok username and account ID (to identify the publishing account)</li>
-        <li><strong>Video upload permission</strong>: The <code>video.upload</code> and <code>video.publish</code> scopes</li>
+        <li><strong>Access tokens</strong>: OAuth tokens used to authenticate API requests on behalf of our publishing account</li>
+        <li><strong>Basic profile info</strong>: TikTok account username and account ID (to identify the publishing account)</li>
+        <li><strong>Video upload permission</strong>: The <code>video.upload</code> and <code>video.publish</code> scopes, used solely to post our editorially-approved content</li>
       </ul>
       <h3>4.2 What We Do NOT Access</h3>
       <ul>
-        <li>We do not access your TikTok followers list, messages, or personal content</li>
-        <li>We do not read, download, or store your existing TikTok videos</li>
-        <li>We do not access your TikTok payment information</li>
-        <li>We do not access your contact list or device information via TikTok</li>
+        <li>We do not access follower lists, private messages, or personal user data of our viewers</li>
+        <li>We do not read, download, or store existing TikTok videos from other accounts</li>
+        <li>We do not access payment information</li>
+        <li>We do not access contact lists or device information via TikTok</li>
       </ul>
       <h3>4.3 TikTok Data Retention</h3>
-      <p>TikTok access tokens are stored encrypted in our database and are used solely to publish videos on your behalf. Tokens are deleted immediately when you disconnect your TikTok account or delete your Faceless Factory account. We do not retain TikTok data beyond what is necessary to provide the publishing service.</p>
+      <p>TikTok access tokens are stored encrypted and used solely to publish our editorial content. Tokens are deleted immediately upon account disconnection. We do not retain TikTok data beyond what is necessary to maintain our publishing schedule.</p>
       <h3>4.4 No Sale or Transfer of TikTok Data</h3>
-      <p>Data obtained through TikTok APIs is <strong>not sold, transferred, or shared</strong> with any third party for any purpose other than facilitating publishing on your TikTok account as authorized by you.</p>
+      <p>Data obtained through TikTok APIs is <strong>not sold, transferred, or shared</strong> with any third party for any purpose other than facilitating publishing of our content as authorized.</p>
     </section>
 
     <section id="third-parties">
       <h2><span class="sec-num">5</span> Third-Party Services</h2>
-      <p>Faceless Factory integrates with the following third-party services to operate. Each has its own privacy policy:</p>
+      <p>Người Tỉnh Thức integrates with the following third-party services to operate. Each has its own privacy policy:</p>
       <table>
         <thead><tr><th>Service</th><th>Purpose</th><th>Data Shared</th></tr></thead>
         <tbody>
-          <tr><td>Google Gemini API</td><td>AI script generation</td><td>Content topic/niche (no personal data)</td></tr>
-          <tr><td>Pexels API</td><td>Stock footage retrieval</td><td>Search queries (no personal data)</td></tr>
-          <tr><td>FPT.AI / ElevenLabs</td><td>Text-to-speech audio</td><td>Script text (no personal data)</td></tr>
-          <tr><td>Fal.ai</td><td>AI thumbnail generation</td><td>Image generation prompts</td></tr>
-          <tr><td>TikTok API</td><td>Video publishing</td><td>Video file + caption (per your request)</td></tr>
-          <tr><td>YouTube API</td><td>Video publishing</td><td>Video file + metadata (per your request)</td></tr>
-          <tr><td>Meta Graph API</td><td>Instagram/Facebook publishing</td><td>Video file + caption (per your request)</td></tr>
+          <tr><td>TikTok API</td><td>Video publishing to TikTok</td><td>Video file + caption (our editorial content)</td></tr>
+          <tr><td>YouTube API</td><td>Video publishing to YouTube</td><td>Video file + metadata (our editorial content)</td></tr>
+          <tr><td>Meta Graph API</td><td>Publishing to Instagram/Facebook</td><td>Video file + caption (our editorial content)</td></tr>
+          <tr><td>Cloud Hosting Provider</td><td>Platform infrastructure</td><td>Encrypted application data</td></tr>
         </tbody>
       </table>
       <p>We do not share your personal information (name, email, IP address) with any of these third-party services unless required for authentication.</p>
@@ -260,7 +269,7 @@
     <section id="data-storage">
       <h2><span class="sec-num">6</span> Data Storage &amp; Security</h2>
       <h3>6.1 Where Data is Stored</h3>
-      <p>Your data is stored locally on the device running the Faceless Factory application (SQLite database). When using cloud deployment, data resides on your chosen hosting provider's servers.</p>
+      <p>Your data is stored locally on the device running the Người Tỉnh Thức application (SQLite database). When using cloud deployment, data resides on your chosen hosting provider's servers.</p>
       <h3>6.2 Security Measures</h3>
       <ul>
         <li><strong>Encryption at rest</strong>: API keys and OAuth tokens are encrypted before storage</li>
@@ -300,13 +309,38 @@
         </ul>
       </div>
       <h3>Revoking Platform Access</h3>
-      <p>You can revoke Faceless Factory's access to your social media accounts at any time:</p>
+      <p>You can revoke Người Tỉnh Thức's access to your social media accounts at any time:</p>
       <ul>
-        <li><strong>TikTok</strong>: TikTok App → Privacy → Apps and Websites → Faceless Factory → Remove</li>
+        <li><strong>TikTok</strong>: TikTok App → Privacy → Apps and Websites → Người Tỉnh Thức → Remove</li>
         <li><strong>YouTube/Google</strong>: myaccount.google.com → Security → Third-party apps → Revoke</li>
-        <li><strong>Instagram/Facebook</strong>: Settings → Apps and Websites → Faceless Factory → Remove</li>
+        <li><strong>Instagram/Facebook</strong>: Settings → Apps and Websites → Người Tỉnh Thức → Remove</li>
       </ul>
-      <p>To exercise any of these rights, contact us at <a href="mailto:privacy@faceless-factory.app" style="color:var(--accent2)">privacy@faceless-factory.app</a>.</p>
+      <p>To exercise any of these rights, contact us at <a href="mailto:xoipham68@gmail.com" style="color:var(--accent2)">xoipham68@gmail.com</a>.</p>
+    </section>
+
+    <section id="data-deletion">
+      <h2><span class="sec-num" style="background:linear-gradient(135deg,#ef4444,#f97316)">9</span> Data Deletion — Facebook / Meta</h2>
+      <div class="info-card highlight">
+        <div class="ic-title">Meta Platform Policy Compliance</div>
+        <p style="margin:0;font-size:0.9rem;color:var(--muted)">Theo chính sách nền tảng Meta, người dùng có quyền yêu cầu xóa toàn bộ dữ liệu cá nhân liên quan đến ứng dụng Người Tỉnh Thức bất kỳ lúc nào.</p>
+      </div>
+      <h3>9.1 Dữ liệu Facebook/Meta chúng tôi lưu</h3>
+      <ul>
+        <li><strong>Page Access Token</strong>: Mã xác thực để đăng nội dung lên Facebook Page (lưu cục bộ trong file .env)</li>
+        <li><strong>Page ID &amp; User ID</strong>: ID định danh tài khoản/Page Meta</li>
+        <li><strong>Lịch sử upload</strong>: Log các lần đăng video lên Facebook (lưu cục bộ trong result.json)</li>
+      </ul>
+      <h3>9.2 Cách yêu cầu xóa</h3>
+      <ul>
+        <li>🌐 <strong>Qua trang web</strong>: <a href="deletion.html" style="color:var(--accent2)">fcf-inky.vercel.app/deletion</a> → Điền form → Nhận mã xác nhận</li>
+        <li>📧 <strong>Qua email</strong>: Gửi đến <a href="mailto:xoipham68@gmail.com" style="color:var(--accent2)">xoipham68@gmail.com</a> với tiêu đề <code style="background:var(--bg3);padding:1px 6px;border-radius:4px;font-size:0.82rem">[Xóa dữ liệu] Facebook User ID</code></li>
+      </ul>
+      <h3>9.3 Thời gian xử lý</h3>
+      <ul>
+        <li>Xác nhận trong vòng <strong>24 giờ</strong></li>
+        <li>Xóa Access Token &amp; dữ liệu nhận dạng trong vòng <strong>7 ngày</strong></li>
+        <li>Xóa hoàn toàn (bao gồm bản sao lưu) trong vòng <strong>30 ngày</strong></li>
+      </ul>
     </section>
 
     <section id="retention">
@@ -325,26 +359,26 @@
 
     <section id="children">
       <h2><span class="sec-num">10</span> Children's Privacy</h2>
-      <p>Faceless Factory is not directed at children under the age of 13 (or 16 in the EU). We do not knowingly collect personal information from children. If you believe we have inadvertently collected information from a child, please contact us immediately and we will delete such information promptly.</p>
+      <p>Người Tỉnh Thức is not directed at children under the age of 13 (or 16 in the EU). We do not knowingly collect personal information from children. If you believe we have inadvertently collected information from a child, please contact us immediately and we will delete such information promptly.</p>
     </section>
 
     <section id="cookies">
       <h2><span class="sec-num">11</span> Cookies &amp; Tracking</h2>
-      <p>The Faceless Factory web dashboard may use session cookies for authentication and to maintain your logged-in state. We do not use tracking cookies, advertising cookies, or third-party analytics cookies. You can disable cookies in your browser settings, though this may affect application functionality.</p>
+      <p>The Người Tỉnh Thức web dashboard may use session cookies for authentication and to maintain your logged-in state. We do not use tracking cookies, advertising cookies, or third-party analytics cookies. You can disable cookies in your browser settings, though this may affect application functionality.</p>
     </section>
 
     <section id="changes">
       <h2><span class="sec-num">12</span> Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. When we make material changes, we will update the "Last Updated" date at the top of this page and notify users through the application. Your continued use of Faceless Factory after changes become effective constitutes acceptance of the revised policy.</p>
+      <p>We may update this Privacy Policy from time to time. When we make material changes, we will update the "Last Updated" date at the top of this page and notify users through the application. Your continued use of Người Tỉnh Thức after changes become effective constitutes acceptance of the revised policy.</p>
     </section>
 
     <section id="contact">
       <h2><span class="sec-num">13</span> Contact Us</h2>
       <p>If you have questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact us:</p>
       <div class="contact-box">
-        <p><strong>Faceless Factory</strong></p>
-        <p style="margin-top:12px">📧 Email: <a href="mailto:privacy@faceless-factory.app">privacy@faceless-factory.app</a></p>
-        <p>📧 Support: <a href="mailto:support@faceless-factory.app">support@faceless-factory.app</a></p>
+        <p><strong>Người Tỉnh Thức</strong></p>
+        <p style="margin-top:12px">📧 Email: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
+        <p>📧 Support: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
         <p style="margin-top:16px;font-size:0.85rem;color:var(--muted2)">We aim to respond to all privacy-related inquiries within 30 business days.</p>
       </div>
     </section>
@@ -357,9 +391,10 @@
     <a href="index.html">Home</a>
     <a href="privacy.html">Privacy Policy</a>
     <a href="terms.html">Terms of Service</a>
-    <a href="mailto:support@faceless-factory.app">Contact</a>
+    <a href="deletion.html">🗑️ Data Deletion</a>
+    <a href="mailto:xoipham68@gmail.com">Contact</a>
   </div>
-  <p class="footer-copy">© 2024 Faceless Factory. All rights reserved.</p>
+  <p class="footer-copy">© 2025 Người Tỉnh Thức. All rights reserved.</p>
 </footer>
 
 </body>
