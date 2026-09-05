@@ -1,329 +1,107 @@
-﻿<!DOCTYPE html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Người Tỉnh Thức — Expert Knowledge, Curated for You</title>
-  <meta name="description" content="Người Tỉnh Thức delivers professionally produced videos on personal finance, career development, health, and everyday life skills — curated by a team of experienced experts." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0a0a0f; --bg2: #11111a; --bg3: #1a1a28;
-      --accent: #7c3aed; --accent2: #a855f7; --gold: #f59e0b;
-      --text: #f1f5f9; --muted: #94a3b8; --border: rgba(124,58,237,0.25);
-      --glow: rgba(124,58,237,0.15); --radius: 16px;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
-
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(20px); background: rgba(10,10,15,0.85);
-      border-bottom: 1px solid var(--border);
-      padding: 0 clamp(16px,5vw,80px);
-      display: flex; align-items: center; justify-content: space-between; height: 64px;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-size: 1.1rem; font-weight: 700; letter-spacing: -0.5px; }
-    .logo-icon { width: 34px; height: 34px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
-    .nav-links { display: flex; gap: 8px; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; padding: 6px 14px; border-radius: 8px; transition: all .2s; }
-    .nav-links a:hover { color: var(--text); background: var(--bg3); }
-
-    .hero {
-      min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 80px clamp(16px,5vw,80px); position: relative; overflow: hidden;
-    }
-    .hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.18) 0%, transparent 60%),
-                  radial-gradient(ellipse 40% 40% at 80% 80%, rgba(168,85,247,0.10) 0%, transparent 50%);
-      pointer-events: none;
-    }
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(124,58,237,0.12); border: 1px solid var(--border);
-      border-radius: 100px; padding: 6px 16px; font-size: 0.8rem; font-weight: 500;
-      color: var(--accent2); margin-bottom: 28px; letter-spacing: 0.5px;
-    }
-    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
-    h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -2px; line-height: 1.08; margin-bottom: 24px; max-width: 900px; }
-    h1 .grad { background: linear-gradient(135deg, var(--accent2) 0%, #ec4899 50%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero p { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); max-width: 620px; margin-bottom: 44px; }
-    .btn-group { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all .25s; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; box-shadow: 0 4px 24px rgba(124,58,237,0.35); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,58,237,0.5); }
-    .btn-ghost { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
-
-    .stats { display: flex; gap: clamp(20px,4vw,60px); justify-content: center; flex-wrap: wrap; margin-top: 60px; padding-top: 60px; border-top: 1px solid var(--border); }
-    .stat { text-align: center; }
-    .stat-value { font-size: 2rem; font-weight: 800; color: var(--accent2); }
-    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
-
-    section { padding: clamp(60px,8vw,120px) clamp(16px,5vw,80px); }
-    .section-label { display: inline-block; background: rgba(124,58,237,0.1); border: 1px solid var(--border); color: var(--accent2); font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 16px; }
-    h2 { font-size: clamp(1.6rem,4vw,2.6rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
-    .section-sub { color: var(--muted); font-size: 1.05rem; max-width: 540px; }
-    .section-header { margin-bottom: 52px; }
-
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
-    .feature-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: all .3s; }
-    .feature-card:hover { border-color: var(--accent2); transform: translateY(-4px); box-shadow: 0 12px 40px var(--glow); }
-    .feature-icon { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 16px; }
-    .feature-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
-
-    .how-section { background: var(--bg2); }
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
-    .step-num { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 800; margin-bottom: 16px; color: white; }
-    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-    .step p { font-size: 0.875rem; color: var(--muted); }
-
-    .platforms-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 800px; margin: 0 auto; }
-    .platform-pill { display: flex; align-items: center; gap: 10px; background: var(--bg3); border: 1px solid var(--border); border-radius: 100px; padding: 10px 22px; font-size: 0.9rem; font-weight: 600; }
-    .platform-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .tiktok-dot { background: #ff0050; } .yt-dot { background: #ff0000; } .ig-dot { background: #e1306c; } .fb-dot { background: #1877f2; }
-
-    .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
-    .topic-card { background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
-    .topic-card .tag { display: inline-block; background: rgba(124,58,237,0.15); color: var(--accent2); border-radius: 6px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px; padding: 2px 10px; margin-bottom: 12px; text-transform: uppercase; }
-    .topic-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
-    .topic-card p { font-size: 0.85rem; color: var(--muted); }
-
-    .team-section { background: var(--bg2); }
-    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
-    .team-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; text-align: center; }
-    .team-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; }
-    .team-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
-    .team-card .role { font-size: 0.8rem; color: var(--accent2); font-weight: 600; margin-bottom: 10px; }
-    .team-card p { font-size: 0.83rem; color: var(--muted); }
-
-    .cta-section { text-align: center; background: linear-gradient(135deg, rgba(124,58,237,0.12) 0%, rgba(168,85,247,0.05) 100%); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .cta-section h2 { max-width: 600px; margin: 0 auto 16px; }
-    .cta-section p { color: var(--muted); margin-bottom: 36px; }
-
-    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 40px clamp(16px,5vw,80px); display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-    .footer-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; transition: color .2s; }
-    .footer-links a:hover { color: var(--accent2); }
-    .footer-copy { font-size: 0.8rem; color: var(--muted); }
-
-    @media (max-width: 640px) { .nav-links { display: none; } }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>InsightHub — Personal Publishing Tool</title>
+<meta name="description" content="InsightHub is a personal content production and publishing tool built and operated by an individual creator to publish their own AI-assisted short videos to their own social media accounts." />
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
-<nav>
-  <a class="logo" href="index.html"><div class="logo-icon">💡</div> Người Tỉnh Thức</a>
-  <div class="nav-links">
-    <a href="#about">Giới Thiệu</a>
-    <a href="#topics">Chủ Đề</a>
-    <a href="#team">Đội Ngũ</a>
-    <a href="privacy.html">Chính Sách BM</a>
-    <a href="terms.html">Điều Khoản</a>
-  </div>
-</nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">InsightHub</a>
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+  <a href="/deletion.html">Data Deletion</a>
+</div></header>
 
-<section class="hero">
-  <div class="badge"><span class="dot"></span> Kênh Chia Sẻ Tri Thức</div>
-  <h1>Tri Thức Thực Tế.<br /><span class="grad">Dành Cho Cuộc Sống.</span></h1>
-  <p>Người Tỉnh Thức cung cấp nội dung video ngắn chất lượng cao về tài chính cá nhân, tâm lý học, kỹ năng sống và phát triển bản thân — được nghiên cứu và biên soạn bởi đội ngũ chuyên gia giàu kinh nghiệm.</p>
-  <div class="btn-group">
-    <a href="#topics" class="btn btn-primary">✦ Explore Topics</a>
-    <a href="privacy.html" class="btn btn-ghost">Chính Sách BM</a>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="stat-value">500+</div><div class="stat-label">Videos Published</div></div>
-    <div class="stat"><div class="stat-value">10+</div><div class="stat-label">Years Experience</div></div>
-    <div class="stat"><div class="stat-value">4</div><div class="stat-label">Platforms</div></div>
-    <div class="stat"><div class="stat-value">100%</div><div class="stat-label">Expert-Reviewed</div></div>
-  </div>
-</section>
+<main>
 
-<section id="about">
-  <div class="section-header" style="text-align:center">
-    <div class="section-label">What We Do</div>
-    <h2>Professionally crafted content<br />from real subject-matter experts</h2>
-    <p class="section-sub" style="margin:0 auto">Mỗi video trên Người Tỉnh Thức đều được nghiên cứu, viết và biên tập bởi các chuyên gia với nhiều năm kinh nghiệm thực tế. Không có lối tắt. Không có nội dung vô nghĩa. Chỉ có những kiến thức đáng tin cậy và có thể áp dụng ngay.</p>
-  </div>
-  <div class="features-grid">
-    <div class="feature-card">
-      <div class="feature-icon">✍️</div>
-      <h3>Expert-Written Scripts</h3>
-      <p>Every script is written by a subject-matter specialist, then reviewed by a senior editor before production begins. Accuracy and clarity are non-negotiable.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🎬</div>
-      <h3>Professional Production</h3>
-      <p>Our in-house production team handles filming, voiceover recording, editing, and post-production to deliver polished, broadcast-quality short videos.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🔍</div>
-      <h3>Fact-Checked & Verified</h3>
-      <p>All content goes through a multi-stage editorial review process. Statistics, claims, and recommendations are verified against authoritative sources.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📅</div>
-      <h3>Consistent Publishing Schedule</h3>
-      <p>We maintain a regular, reliable publishing cadence across all platforms — so our audience always knows when to expect new, high-quality content.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🌐</div>
-      <h3>Multi-Platform Distribution</h3>
-      <p>Our content reaches audiences on TikTok, YouTube, Instagram, and Facebook — ensuring maximum reach while maintaining consistent quality across platforms.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">💬</div>
-      <h3>Community Engagement</h3>
-      <p>Our editorial team actively monitors audience feedback to shape future content. Real questions from real viewers drive our content calendar.</p>
-    </div>
-  </div>
-</section>
+<h1>InsightHub</h1>
+<p class="lead">A personal content production and publishing tool, built and operated by one independent creator.</p>
+<p class="meta">Last updated: 5 September 2026 &nbsp;·&nbsp; Contact: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
 
-<section id="how-it-works" class="how-section">
-  <div class="section-header" style="text-align:center">
-    <div class="section-label">Our Editorial Process</div>
-    <h2>From research to publication —<br />every step is human</h2>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <h3>Topic Research</h3>
-      <p>Our editors identify relevant, trending topics within each subject area. Research is conducted using authoritative academic, industry, and regulatory sources.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <h3>Expert Script Writing</h3>
-      <p>A specialist writes the full script, incorporating real data, practical examples, and actionable advice grounded in professional experience.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <h3>Editorial Review</h3>
-      <p>A senior editor reviews every script for accuracy, tone, and clarity. Revisions are made until the content meets our editorial standards.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <h3>Production & Editing</h3>
-      <p>Our production team records voiceovers, assembles visuals, adds captions, and applies professional post-production to create the final video.</p>
-    </div>
-    <div class="step">
-      <div class="step-num">5</div>
-      <h3>Multi-Platform Publishing</h3>
-      <p>Approved content is scheduled and published to all our social channels simultaneously, ensuring consistent reach and engagement across platforms.</p>
-    </div>
-  </div>
-</section>
+<h2>What this application is</h2>
+<p>
+  InsightHub is a self-hosted tool that one independent creator uses to produce and publish
+  short-form educational videos to <strong>social media accounts that the same person owns</strong>.
+  It runs on that person's own computer.
+</p>
+<p>
+  It is <strong>not</strong> a service offered to the public. There is no sign-up, no user accounts,
+  no customers, and no third-party content. Nobody other than the operator can use it or connect
+  an account to it.
+</p>
+<p>
+  The operator runs <strong>several channels of their own</strong>, each covering a different
+  subject and each with its own account on each platform. The tool therefore connects to more
+  than one TikTok account — but <strong>every one of them belongs to the same operator</strong>,
+  and each account is connected individually through TikTok's own authorization screen. Each
+  channel publishes its own distinct content; the same video is never posted to more than one
+  account.
+</p>
 
-<section id="topics" style="text-align:center">
-  <div class="section-label">Content Topics</div>
-  <h2 style="margin-bottom:12px">In-depth expertise across<br />the topics that matter most</h2>
-  <p style="color:var(--muted);margin-bottom:44px">Our specialists cover a focused range of practical subjects — because depth of knowledge creates more value than breadth.</p>
-  <div class="topic-grid" style="text-align:left">
-    <div class="topic-card">
-      <div class="tag">Personal Finance</div>
-      <h3>Money Management & Investing</h3>
-      <p>Practical guidance on budgeting, saving, investing, and building long-term financial security — from certified financial professionals.</p>
-    </div>
-    <div class="topic-card">
-      <div class="tag">Career Development</div>
-      <h3>Professional Growth & Skills</h3>
-      <p>Expert advice on career planning, workplace skills, job searching, and professional development from experienced HR and industry leaders.</p>
-    </div>
-    <div class="topic-card">
-      <div class="tag">Health & Wellness</div>
-      <h3>Evidence-Based Health Tips</h3>
-      <p>Clinically reviewed health, nutrition, and wellness content produced in collaboration with licensed medical and wellness professionals.</p>
-    </div>
-    <div class="topic-card">
-      <div class="tag">Life Skills</div>
-      <h3>Practical Everyday Knowledge</h3>
-      <p>Actionable tips on productivity, communication, relationships, and life organization — drawn from real-world experience and expert insight.</p>
-    </div>
-    <div class="topic-card">
-      <div class="tag">Business</div>
-      <h3>Entrepreneurship & Business</h3>
-      <p>Straightforward business insights from founders and operators with decades of real-world startup and enterprise experience.</p>
-    </div>
-    <div class="topic-card">
-      <div class="tag">Education</div>
-      <h3>Learning & Self-Improvement</h3>
-      <p>Research-backed strategies for accelerated learning, habit formation, and personal effectiveness — presented in concise, engaging formats.</p>
-    </div>
-  </div>
-</section>
+<div class="box">
+  <h3>Why it needs TikTok API access</h3>
+  <p style="margin-bottom:0">
+    To upload the operator's own finished videos to the operator's own TikTok account
+    (<code>Content Posting API</code>), and to read basic profile information needed for that
+    upload (<code>Login Kit</code>, scope <code>user.info.basic</code>). It does not read, collect,
+    or process data belonging to any other TikTok user.
+  </p>
+</div>
 
-<section id="platforms" style="text-align:center">
-  <div class="section-label">Where to Find Us</div>
-  <h2 style="margin-bottom:12px">Follow us across all platforms</h2>
-  <p style="color:var(--muted);margin-bottom:44px">Our editorial team publishes new content regularly on every major platform. Follow us to stay updated.</p>
-  <div class="platforms-row">
-    <div class="platform-pill"><span class="platform-dot tiktok-dot"></span> TikTok</div>
-    <div class="platform-pill"><span class="platform-dot yt-dot"></span> YouTube</div>
-    <div class="platform-pill"><span class="platform-dot ig-dot"></span> Instagram</div>
-    <div class="platform-pill"><span class="platform-dot fb-dot"></span> Facebook</div>
-  </div>
-</section>
+<h2>What the videos are</h2>
+<p>
+  Vietnamese-language short videos on technology, personal finance, and self-development,
+  published to the operator's own channels on YouTube, TikTok and Facebook.
+</p>
 
-<section id="team" class="team-section">
-  <div class="section-header" style="text-align:center">
-    <div class="section-label">Đội Ngũ</div>
-    <h2>The experts behind the content</h2>
-    <p class="section-sub" style="margin:0 auto">Our editorial team combines deep subject-matter expertise with years of professional content production experience.</p>
-  </div>
-  <div class="team-grid">
-    <div class="team-card">
-      <div class="team-avatar">👨‍💼</div>
-      <h3>Editorial Director</h3>
-      <div class="role">15+ Years in Media & Publishing</div>
-      <p>Oversees all content strategy, quality standards, and editorial direction. Former senior editor at a major financial publication.</p>
-    </div>
-    <div class="team-card">
-      <div class="team-avatar">👩‍💰</div>
-      <h3>Finance Specialist</h3>
-      <div class="role">Certified Financial Planner (CFP)</div>
-      <p>Creates and reviews all personal finance and investment content. 12 years of experience in wealth management and financial advisory.</p>
-    </div>
-    <div class="team-card">
-      <div class="team-avatar">👨‍⚕️</div>
-      <h3>Health & Wellness Editor</h3>
-      <div class="role">Licensed Healthcare Professional</div>
-      <p>Ensures all health content is evidence-based and clinically accurate. Collaborates with medical professionals to verify every claim.</p>
-    </div>
-    <div class="team-card">
-      <div class="team-avatar">🎬</div>
-      <h3>Head of Production</h3>
-      <div class="role">10+ Years Video Production</div>
-      <p>Leads our in-house production team. Responsible for filming, editing, post-production, and maintaining consistent visual quality standards.</p>
-    </div>
-  </div>
-</section>
+<h2>How the videos are made — stated plainly</h2>
+<table>
+  <tr><th style="width:34%">Step</th><th>How it is done</th></tr>
+  <tr><td>Topic &amp; script</td><td>Drafted with a large language model (Google Gemini), then reviewed and approved by the operator on an approval screen before production continues.</td></tr>
+  <tr><td>Voiceover</td><td>Synthetic speech (text-to-speech). No human narration.</td></tr>
+  <tr><td>Visuals</td><td>AI-generated images, and licensed stock footage from Pexels.</td></tr>
+  <tr><td>Music</td><td>Royalty-free tracks only.</td></tr>
+  <tr><td>Filming</td><td>None. No camera footage is produced.</td></tr>
+  <tr><td>Publishing</td><td>Uploaded through each platform's official API to the operator's own accounts.</td></tr>
+</table>
 
-<section class="cta-section">
-  <div class="section-label">Follow Người Tỉnh Thức</div>
-  <h2>Luôn cập nhật với nội dung từ chuyên gia</h2>
-  <p>Video mới được đăng thường xuyên. Theo dõi chúng tôi trên nền tảng yêu thích và không bỏ lỡ bất kỳ kiến thức giá trị nào.</p>
-  <div class="btn-group" style="justify-content:center">
-    <a href="#platforms" class="btn btn-primary">Find Us on Social Media →</a>
-    <a href="privacy.html" class="btn btn-ghost">Chính Sách BM</a>
-  </div>
-</section>
+<div class="box">
+  <h3>AI disclosure</h3>
+  <p style="margin-bottom:0">
+    This content is AI-assisted, and every upload declares it. Videos posted to TikTok are sent
+    with <code>post_info.is_aigc = true</code>, so TikTok labels them as creator-declared
+    AI-generated content. On YouTube the equivalent flag
+    (<code>status.containsSyntheticMedia</code>) is set. This flag is enabled by default in the
+    tool's configuration and is not something the operator turns off per video.
+  </p>
+</div>
 
-<footer>
-  <a class="logo" href="index.html" style="text-decoration:none;color:var(--text)">
-    <div class="logo-icon">💡</div> Người Tỉnh Thức
-  </a>
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Chính Sách BM</a>
-    <a href="terms.html">Điều Khoản</a>
-    <a href="mailto:contact@Người Tỉnh Thức.app">Contact</a>
-  </div>
-  <p class="footer-copy">© 2025 Người Tỉnh Thức. All rights reserved. Nội dung chuyên nghiệp được tạo ra bởi các chuyên gia giàu kinh nghiệm.</p>
-</footer>
+<h2>What this application does not do</h2>
+<ul>
+  <li>It does not offer accounts, logins, or any service to other people.</li>
+  <li>It does not post to accounts owned by anyone other than the operator.</li>
+  <li>It does not read other users' videos, followers, messages, or personal data.</li>
+  <li>It does not scrape, re-upload, or redistribute other creators' content.</li>
+  <li>It does not sell, share, or transfer any data to third parties.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions about this application, its data handling, or a deletion request:
+  <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a>. Replies are typically sent
+  within a few business days.
+</p>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  InsightHub — a personal tool operated by an individual creator.
+  <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/deletion.html">Data Deletion</a>
+</div></footer>
 
 </body>
 </html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Authorization Callback — InsightHub</title>
+<meta name="robots" content="noindex" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">InsightHub</a>
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+  <a href="/deletion.html">Data Deletion</a>
+</div></header>
+
+<main>
+
+<h1>Authorization callback</h1>
+<p class="lead">This page receives the authorization code and shows it so it can be pasted back into the tool.</p>
+
+<div class="box" id="hop">
+  <h3 id="tieu-de">Reading…</h3>
+  <p id="than" style="margin-bottom:0">—</p>
+</div>
+
+<p style="color:var(--muted);font-size:14px">
+  Nothing on this page is sent anywhere. The code is read from the address bar by the browser and
+  displayed here only; this is a static page with no server and no storage.
+</p>
+
+<script>
+// Trang này CỐ Ý không gửi gì đi đâu — chỉ hiện `code` ra để người dùng dán lại vào
+// công cụ chạy trên máy của họ. Không fetch, không lưu, không cookie.
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var tieuDe = document.getElementById("tieu-de");
+  var than = document.getElementById("than");
+
+  if (q.get("error")) {
+    tieuDe.textContent = "Authorization was refused";
+    than.innerHTML = "<code>" + esc(q.get("error")) + "</code> — " +
+                     esc(q.get("error_description") || "no description given") +
+                     "<br><br>Close this tab and run the tool again.";
+    return;
+  }
+
+  var code = q.get("code");
+  if (!code) {
+    tieuDe.textContent = "No authorization code in this URL";
+    than.textContent = "Open this page only through the authorization flow, not directly.";
+    return;
+  }
+
+  tieuDe.textContent = "Authorization code received";
+  than.innerHTML =
+    "Copy the <strong>entire URL from the address bar</strong> and paste it back into the terminal " +
+    "where the tool is waiting.<br><br>State: <code>" + esc(q.get("state") || "—") + "</code>";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+})();
+</script>
+
+</main>
+
+<footer class="site"><div class="wrap">
+  InsightHub — a personal tool operated by an individual creator.
+  <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/deletion.html">Data Deletion</a>
+</div></footer>
+
+</body>
+</html>

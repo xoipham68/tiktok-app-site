@@ -1,401 +1,142 @@
-﻿<!DOCTYPE html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Người Tỉnh Thức</title>
-  <meta name="description" content="Privacy Policy for Người Tỉnh Thức - professional content publishing platform. Learn how we collect, use, and protect your data." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0a0a0f; --bg2: #11111a; --bg3: #1a1a28;
-      --accent: #7c3aed; --accent2: #a855f7;
-      --text: #f1f5f9; --muted: #94a3b8; --muted2: #64748b;
-      --border: rgba(124,58,237,0.2); --radius: 12px;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(20px); background: rgba(10,10,15,0.9);
-      border-bottom: 1px solid var(--border);
-      padding: 0 clamp(16px,5vw,80px);
-      display: flex; align-items: center; justify-content: space-between; height: 60px;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1rem; }
-    .logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-    .nav-links { display: flex; gap: 6px; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; padding: 6px 12px; border-radius: 8px; transition: all .2s; }
-    .nav-links a:hover { color: var(--text); background: var(--bg3); }
-    .nav-links a.active { color: var(--accent2); }
-
-    .hero-banner {
-      background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(168,85,247,0.05) 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 60px clamp(16px,5vw,80px) 50px;
-    }
-    .hero-banner .label {
-      display: inline-block; background: rgba(124,58,237,0.15); border: 1px solid var(--border);
-      color: var(--accent2); font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
-      text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 16px;
-    }
-    .hero-banner h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
-    .hero-banner p { color: var(--muted); font-size: 1rem; max-width: 600px; }
-    .effective-date {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--bg3); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 16px; font-size: 0.82rem; color: var(--muted); margin-top: 20px;
-    }
-
-    .layout {
-      display: grid; grid-template-columns: 240px 1fr; gap: 48px;
-      max-width: 1100px; margin: 0 auto; padding: 60px clamp(16px,5vw,48px);
-      align-items: start;
-    }
-    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } }
-
-    .sidebar {
-      position: sticky; top: 80px; align-self: start;
-      max-height: calc(100vh - 100px); overflow-y: auto;
-      z-index: 10;
-      background: var(--bg); border-radius: var(--radius);
-      padding: 20px; border: 1px solid var(--border);
-    }
-    .sidebar::-webkit-scrollbar { width: 4px; }
-    .sidebar::-webkit-scrollbar-track { background: transparent; }
-    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-    .sidebar-title { font-size: 0.72rem; font-weight: 700; color: var(--muted2); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
-    .sidebar nav a {
-      display: block; padding: 7px 10px; border-radius: 8px;
-      text-decoration: none; color: var(--muted); font-size: 0.8rem;
-      transition: all .2s; border-left: 2px solid transparent; margin-bottom: 1px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .sidebar nav a:hover { color: var(--text); background: var(--bg3); border-left-color: var(--accent2); }
-
-    .content section { margin-bottom: 52px; scroll-margin-top: 100px; }
-    .content { min-width: 0; }
-    .content h2 {
-      font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 16px;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .content h2 .sec-num {
-      width: 28px; height: 28px; border-radius: 6px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.75rem; font-weight: 800; color: white; flex-shrink: 0;
-    }
-    .content h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin: 20px 0 8px; }
-    .content p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
-    .content ul { margin: 8px 0 12px 20px; }
-    .content ul li { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
-    .content strong { color: var(--text); }
-
-    .info-card {
-      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px 24px; margin: 16px 0;
-    }
-    .info-card.highlight { border-color: var(--accent2); background: rgba(124,58,237,0.08); }
-    .info-card .ic-title { font-size: 0.8rem; font-weight: 700; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
-
-    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.875rem; }
-    th { background: var(--bg3); color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    td { padding: 10px 14px; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
-    tr:last-child td { border-bottom: none; }
-    td:first-child { color: var(--text); font-weight: 500; }
-
-    .contact-box {
-      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(168,85,247,0.06));
-      border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
-    }
-    .contact-box a { color: var(--accent2); text-decoration: none; }
-    .contact-box a:hover { text-decoration: underline; }
-
-    footer {
-      background: var(--bg2); border-top: 1px solid var(--border);
-      padding: 32px clamp(16px,5vw,80px);
-      display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
-    }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-    .footer-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; transition: color .2s; }
-    .footer-links a:hover { color: var(--accent2); }
-    .footer-copy { font-size: 0.78rem; color: var(--muted2); }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — InsightHub</title>
+<meta name="description" content="Privacy policy for InsightHub, a personal publishing tool. It processes only the operator's own account credentials and publishing data, stored locally." />
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
-<nav>
-  <a class="logo" href="index.html"><div class="logo-icon">💡</div> Người Tỉnh Thức</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html" class="active">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="deletion.html" style="color:#fca5a5">🗑️ Data Deletion</a>
-  </div>
-</nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">InsightHub</a>
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+  <a href="/deletion.html">Data Deletion</a>
+</div></header>
 
-<div class="hero-banner">
-  <div class="label">Legal</div>
-  <h1>Privacy Policy</h1>
-  <p>We are committed to protecting your privacy. This policy explains what data we collect, how we use it, and your rights as a user of Người Tỉnh Thức.</p>
-  <div class="effective-date">📅 Effective Date: January 1, 2025 &nbsp;|&nbsp; Last Updated: May 14, 2025</div>
-</div>
+<main>
 
-<div class="layout">
+<h1>Privacy Policy</h1>
+<p class="lead">How InsightHub handles data, including data obtained through the TikTok API.</p>
+<p class="meta">Effective: 5 September 2026 &nbsp;·&nbsp; Last updated: 5 September 2026 &nbsp;·&nbsp; Contact: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
 
-  <!-- SIDEBAR TOC -->
-  <aside class="sidebar">
-    <div class="sidebar-title">On this page</div>
-    <nav>
-      <a href="#overview">1. Overview</a>
-      <a href="#information-collected">2. Information We Collect</a>
-      <a href="#how-we-use">3. How We Use Information</a>
-      <a href="#tiktok-data">4. TikTok API Data</a>
-      <a href="#third-parties">5. Third-Party Services</a>
-      <a href="#data-storage">6. Data Storage & Security</a>
-      <a href="#data-sharing">7. Data Sharing</a>
-      <a href="#user-rights">8. Your Rights</a>
-      <a href="#data-deletion" style="color:#fca5a5">9. 🗑️ Data Deletion (Meta)</a>
-      <a href="#retention">10. Data Retention</a>
-      <a href="#children">11. Children's Privacy</a>
-      <a href="#cookies">12. Cookies</a>
-      <a href="#changes">13. Policy Changes</a>
-      <a href="#contact">14. Contact Us</a>
-    </nav>
-  </aside>
+<h2>1. Scope — please read this first</h2>
+<p>
+  InsightHub is a <strong>single-operator tool</strong>, not a public service. It is installed on
+  one person's computer and used by that person to publish their own videos to their own social
+  media accounts. There are no user accounts, no sign-up, and no customers.
+</p>
+<p>
+  Consequently, this policy describes the handling of <strong>the operator's own data</strong>.
+  The application does not collect personal data from members of the public, from viewers of the
+  published videos, or from any other TikTok user.
+</p>
 
-  <!-- CONTENT -->
-  <main class="content">
+<h2>2. Data the application handles</h2>
+<table>
+  <tr><th style="width:36%">Data</th><th>Purpose</th><th style="width:22%">Where it is stored</th></tr>
+  <tr>
+    <td>OAuth access token and refresh token for the operator's own TikTok, YouTube and Facebook accounts</td>
+    <td>Authorising uploads to those accounts</td>
+    <td>Local database file and local configuration file on the operator's computer</td>
+  </tr>
+  <tr>
+    <td>Basic profile identifiers of the operator's own accounts (account/open ID, username, and — for TikTok — the privacy levels and maximum video duration the account is allowed)</td>
+    <td>Selecting the correct account to publish to, and building a valid upload request</td>
+    <td>Same local database</td>
+  </tr>
+  <tr>
+    <td>The operator's own video files, titles, descriptions and captions</td>
+    <td>The content being published</td>
+    <td>Local disk</td>
+  </tr>
+  <tr>
+    <td>Publishing logs and public performance statistics of the operator's own published videos (views, likes, comments, retention)</td>
+    <td>Letting the operator see how their own videos performed</td>
+    <td>Same local database</td>
+  </tr>
+</table>
 
-    <section id="overview">
-      <h2><span class="sec-num">1</span> Overview</h2>
-      <p>Người Tỉnh Thức ("we," "our," or "us") operates a professional content publishing platform ("Platform"). We create and distribute expert-curated video content across social media platforms including TikTok, YouTube, Instagram, and Facebook. This Privacy Policy describes how we collect, use, disclose, and safeguard your information when you use our Platform.</p>
-      <p>By using Người Tỉnh Thức, you consent to the data practices described in this policy. If you do not agree, please discontinue use of the Platform.</p>
-      <div class="info-card highlight">
-        <div class="ic-title">Key Commitment</div>
-        <p style="margin:0;font-size:0.9rem;color:var(--muted)"><strong>We do not sell your personal data.</strong> We do not sell, trade, or rent your personal information to third parties for their marketing purposes.</p>
-      </div>
-    </section>
+<h2>3. Data the application does not handle</h2>
+<ul>
+  <li>Personal data of other TikTok users — followers, friend lists, direct messages, profile details.</li>
+  <li>Other users' videos or private content.</li>
+  <li>Passwords. Authentication is by OAuth only; the application never sees an account password.</li>
+  <li>Payment or financial information.</li>
+  <li>Precise location, contacts, or device identifiers.</li>
+</ul>
 
-    <section id="information-collected">
-      <h2><span class="sec-num">2</span> Information We Collect</h2>
+<h2>4. TikTok API data specifically</h2>
+<p>Through the TikTok API the application requests only:</p>
+<ul>
+  <li><code>user.info.basic</code> — basic profile information for each of the operator's own connected accounts.</li>
+  <li><code>video.upload</code> / <code>video.publish</code> — uploading the operator's own video files to those same accounts.</li>
+</ul>
+<p>Data received from TikTok is:</p>
+<ul>
+  <li>used <strong>only</strong> to complete an upload the operator initiated, to the account that authorized it;</li>
+  <li>stored only on the operator's own computer;</li>
+  <li><strong>never</strong> sold, shared, rented, or transferred to any third party;</li>
+  <li><strong>never</strong> used for advertising, profiling, training machine-learning models, or any purpose unrelated to publishing the operator's own videos.</li>
+</ul>
 
-      <h3>2.1 Information You Provide Directly</h3>
-      <ul>
-        <li><strong>Account credentials</strong>: Email address when you register or contact us</li>
-        <li><strong>Configuration data</strong>: Content scheduling preferences, platform settings, posting schedule</li>
-        <li><strong>Communication data</strong>: Messages sent to us via email or contact forms</li>
-      </ul>
+<h2>5. Third-party services used during production</h2>
+<p>
+  Producing a video calls external services — a large language model provider for drafting scripts,
+  an image generation provider, a stock media provider, and a speech synthesis service. These
+  services receive <strong>only the production material</strong> (for example, a topic prompt or a
+  sentence to be read aloud). <strong>No TikTok data and no account credentials are ever sent to
+  them.</strong>
+</p>
 
-      <h3>2.2 Information Collected Through Platform OAuth</h3>
-      <p>When you authorize Người Tỉnh Thức to connect to social media platforms (TikTok, YouTube, Instagram, Facebook), we receive:</p>
-      <table>
-        <thead><tr><th>Platform</th><th>Data Received</th><th>Purpose</th></tr></thead>
-        <tbody>
-          <tr><td>TikTok</td><td>Access token, username, account ID, video upload permission</td><td>Publish videos to your TikTok account</td></tr>
-          <tr><td>YouTube</td><td>OAuth token, channel ID, upload permission</td><td>Upload videos to your YouTube channel</td></tr>
-          <tr><td>Instagram</td><td>Access token, Business Account ID</td><td>Publish Reels to your Instagram</td></tr>
-          <tr><td>Facebook</td><td>Page Access Token, Page ID</td><td>Publish Reels to your Facebook Page</td></tr>
-        </tbody>
-      </table>
+<h2>6. Storage and security</h2>
+<ul>
+  <li>All data stays on the operator's own computer. The application has no server and no cloud database.</li>
+  <li>Credentials live in a local database file and a local configuration file that are excluded from version control.</li>
+  <li>TikTok access tokens expire 24 hours after issue and are refreshed automatically; they are not held long-term in a usable state.</li>
+  <li>Access to the data is limited to physical access to that computer.</li>
+</ul>
 
-      <h3>2.3 Automatically Collected Information</h3>
-      <ul>
-        <li><strong>Usage logs</strong>: Actions taken within the Application (video created, published, failed)</li>
-        <li><strong>Performance data</strong>: Video analytics (views, likes, CTR) fetched from platform APIs</li>
-        <li><strong>Technical data</strong>: IP address, browser type, operating system (for security purposes)</li>
-        <li><strong>Error logs</strong>: Crash reports and error messages for debugging</li>
-      </ul>
-    </section>
+<h2>7. Data retention and deletion</h2>
+<p>
+  Credentials are retained for as long as the corresponding account remains connected, and are
+  deleted when it is disconnected. The operator can revoke this application's access at any time
+  from TikTok's own settings, which invalidates the stored tokens immediately.
+  See <a href="/deletion.html">Data Deletion</a> for the full procedure.
+</p>
 
-    <section id="how-we-use">
-      <h2><span class="sec-num">3</span> How We Use Your Information</h2>
-      <p>We use collected information for the following purposes:</p>
-      <ul>
-        <li><strong>Service delivery</strong>: Authenticate your accounts and publish our editorial content to connected platforms on schedule</li>
-        <li><strong>Content scheduling</strong>: Manage publishing timelines and platform-specific formatting for our professionally produced videos</li>
-        <li><strong>Analytics</strong>: Retrieve and review performance metrics from our connected platform accounts to improve content strategy</li>
-        <li><strong>Security</strong>: Detect and prevent unauthorized access or misuse of our publishing tools</li>
-        <li><strong>Communication</strong>: Respond to inquiries and send operational notifications</li>
-        <li><strong>Legal compliance</strong>: Comply with applicable laws and platform terms of service</li>
-      </ul>
-      <p>We do <strong>not</strong> use your data for targeted advertising or sell it to data brokers.</p>
-    </section>
+<h2>8. Children's privacy</h2>
+<p>
+  The application is not directed at children and does not knowingly process any data relating to
+  children. It is operated by one adult and handles only that person's own account data.
+</p>
 
-    <section id="tiktok-data">
-      <h2><span class="sec-num">4</span> TikTok API Data Usage</h2>
-      <div class="info-card highlight">
-        <div class="ic-title">TikTok Specific Disclosure</div>
-        <p style="margin:0;font-size:0.9rem;color:var(--muted)">This section specifically addresses how we handle data obtained through the TikTok API in compliance with TikTok's Developer Terms of Service.</p>
-      </div>
-      <h3>4.1 Data We Access via TikTok API</h3>
-      <ul>
-        <li><strong>Access tokens</strong>: OAuth tokens used to authenticate API requests on behalf of our publishing account</li>
-        <li><strong>Basic profile info</strong>: TikTok account username and account ID (to identify the publishing account)</li>
-        <li><strong>Video upload permission</strong>: The <code>video.upload</code> and <code>video.publish</code> scopes, used solely to post our editorially-approved content</li>
-      </ul>
-      <h3>4.2 What We Do NOT Access</h3>
-      <ul>
-        <li>We do not access follower lists, private messages, or personal user data of our viewers</li>
-        <li>We do not read, download, or store existing TikTok videos from other accounts</li>
-        <li>We do not access payment information</li>
-        <li>We do not access contact lists or device information via TikTok</li>
-      </ul>
-      <h3>4.3 TikTok Data Retention</h3>
-      <p>TikTok access tokens are stored encrypted and used solely to publish our editorial content. Tokens are deleted immediately upon account disconnection. We do not retain TikTok data beyond what is necessary to maintain our publishing schedule.</p>
-      <h3>4.4 No Sale or Transfer of TikTok Data</h3>
-      <p>Data obtained through TikTok APIs is <strong>not sold, transferred, or shared</strong> with any third party for any purpose other than facilitating publishing of our content as authorized.</p>
-    </section>
+<h2>9. Cookies and tracking</h2>
+<p>
+  This website is a set of static pages. It sets no cookies, runs no analytics, and does not track
+  visitors. The application itself is a local program and does not use cookies.
+</p>
 
-    <section id="third-parties">
-      <h2><span class="sec-num">5</span> Third-Party Services</h2>
-      <p>Người Tỉnh Thức integrates with the following third-party services to operate. Each has its own privacy policy:</p>
-      <table>
-        <thead><tr><th>Service</th><th>Purpose</th><th>Data Shared</th></tr></thead>
-        <tbody>
-          <tr><td>TikTok API</td><td>Video publishing to TikTok</td><td>Video file + caption (our editorial content)</td></tr>
-          <tr><td>YouTube API</td><td>Video publishing to YouTube</td><td>Video file + metadata (our editorial content)</td></tr>
-          <tr><td>Meta Graph API</td><td>Publishing to Instagram/Facebook</td><td>Video file + caption (our editorial content)</td></tr>
-          <tr><td>Cloud Hosting Provider</td><td>Platform infrastructure</td><td>Encrypted application data</td></tr>
-        </tbody>
-      </table>
-      <p>We do not share your personal information (name, email, IP address) with any of these third-party services unless required for authentication.</p>
-    </section>
+<h2>10. Changes to this policy</h2>
+<p>
+  If this policy changes, the updated version will be published on this page with a new
+  "Last updated" date.
+</p>
 
-    <section id="data-storage">
-      <h2><span class="sec-num">6</span> Data Storage &amp; Security</h2>
-      <h3>6.1 Where Data is Stored</h3>
-      <p>Your data is stored locally on the device running the Người Tỉnh Thức application (SQLite database). When using cloud deployment, data resides on your chosen hosting provider's servers.</p>
-      <h3>6.2 Security Measures</h3>
-      <ul>
-        <li><strong>Encryption at rest</strong>: API keys and OAuth tokens are encrypted before storage</li>
-        <li><strong>Encrypted transmission</strong>: All API communications use HTTPS/TLS</li>
-        <li><strong>Access control</strong>: Application protected by user-configured authentication</li>
-        <li><strong>No cloud storage of video content</strong>: Videos are processed locally and uploaded directly to platforms</li>
-      </ul>
-      <h3>6.3 Security Limitations</h3>
-      <p>No system is 100% secure. We implement industry-standard security measures but cannot guarantee absolute security. In the event of a data breach that may affect your rights, we will notify you as required by applicable law.</p>
-    </section>
+<h2>11. Contact</h2>
+<p>
+  <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a> — for any question about this
+  policy or any request concerning data.
+</p>
 
-    <section id="data-sharing">
-      <h2><span class="sec-num">7</span> Data Sharing &amp; Disclosure</h2>
-      <p>We share your information only in the following limited circumstances:</p>
-      <ul>
-        <li><strong>With platforms you authorize</strong>: Content is published to TikTok, YouTube, Instagram, and Facebook only as directed by you</li>
-        <li><strong>Legal requirements</strong>: If required by law, court order, or government authority</li>
-        <li><strong>Safety</strong>: To prevent fraud, illegal activity, or harm to users</li>
-        <li><strong>Business transfer</strong>: In the event of a merger or acquisition, with prior notice to you</li>
-      </ul>
-      <p><strong>We do not sell, rent, or trade your personal data with third parties for commercial purposes.</strong></p>
-    </section>
+</main>
 
-    <section id="user-rights">
-      <h2><span class="sec-num">8</span> Your Rights</h2>
-      <p>Depending on your location, you may have the following rights regarding your personal data:</p>
-      <div class="info-card">
-        <div class="ic-title">Your Rights</div>
-        <ul>
-          <li><strong>Right to Access</strong>: Request a copy of the personal data we hold about you</li>
-          <li><strong>Right to Rectification</strong>: Correct inaccurate or incomplete data</li>
-          <li><strong>Right to Erasure</strong>: Request deletion of your personal data ("right to be forgotten")</li>
-          <li><strong>Right to Restrict Processing</strong>: Limit how we process your data</li>
-          <li><strong>Right to Data Portability</strong>: Receive your data in a machine-readable format</li>
-          <li><strong>Right to Object</strong>: Object to processing of your data in certain circumstances</li>
-          <li><strong>Right to Withdraw Consent</strong>: Disconnect platform accounts at any time</li>
-        </ul>
-      </div>
-      <h3>Revoking Platform Access</h3>
-      <p>You can revoke Người Tỉnh Thức's access to your social media accounts at any time:</p>
-      <ul>
-        <li><strong>TikTok</strong>: TikTok App → Privacy → Apps and Websites → Người Tỉnh Thức → Remove</li>
-        <li><strong>YouTube/Google</strong>: myaccount.google.com → Security → Third-party apps → Revoke</li>
-        <li><strong>Instagram/Facebook</strong>: Settings → Apps and Websites → Người Tỉnh Thức → Remove</li>
-      </ul>
-      <p>To exercise any of these rights, contact us at <a href="mailto:xoipham68@gmail.com" style="color:var(--accent2)">xoipham68@gmail.com</a>.</p>
-    </section>
-
-    <section id="data-deletion">
-      <h2><span class="sec-num" style="background:linear-gradient(135deg,#ef4444,#f97316)">9</span> Data Deletion — Facebook / Meta</h2>
-      <div class="info-card highlight">
-        <div class="ic-title">Meta Platform Policy Compliance</div>
-        <p style="margin:0;font-size:0.9rem;color:var(--muted)">Theo chính sách nền tảng Meta, người dùng có quyền yêu cầu xóa toàn bộ dữ liệu cá nhân liên quan đến ứng dụng Người Tỉnh Thức bất kỳ lúc nào.</p>
-      </div>
-      <h3>9.1 Dữ liệu Facebook/Meta chúng tôi lưu</h3>
-      <ul>
-        <li><strong>Page Access Token</strong>: Mã xác thực để đăng nội dung lên Facebook Page (lưu cục bộ trong file .env)</li>
-        <li><strong>Page ID &amp; User ID</strong>: ID định danh tài khoản/Page Meta</li>
-        <li><strong>Lịch sử upload</strong>: Log các lần đăng video lên Facebook (lưu cục bộ trong result.json)</li>
-      </ul>
-      <h3>9.2 Cách yêu cầu xóa</h3>
-      <ul>
-        <li>🌐 <strong>Qua trang web</strong>: <a href="deletion.html" style="color:var(--accent2)">fcf-inky.vercel.app/deletion</a> → Điền form → Nhận mã xác nhận</li>
-        <li>📧 <strong>Qua email</strong>: Gửi đến <a href="mailto:xoipham68@gmail.com" style="color:var(--accent2)">xoipham68@gmail.com</a> với tiêu đề <code style="background:var(--bg3);padding:1px 6px;border-radius:4px;font-size:0.82rem">[Xóa dữ liệu] Facebook User ID</code></li>
-      </ul>
-      <h3>9.3 Thời gian xử lý</h3>
-      <ul>
-        <li>Xác nhận trong vòng <strong>24 giờ</strong></li>
-        <li>Xóa Access Token &amp; dữ liệu nhận dạng trong vòng <strong>7 ngày</strong></li>
-        <li>Xóa hoàn toàn (bao gồm bản sao lưu) trong vòng <strong>30 ngày</strong></li>
-      </ul>
-    </section>
-
-    <section id="retention">
-      <h2><span class="sec-num">9</span> Data Retention</h2>
-      <table>
-        <thead><tr><th>Data Type</th><th>Retention Period</th></tr></thead>
-        <tbody>
-          <tr><td>OAuth access tokens (TikTok, YouTube, etc.)</td><td>Until account disconnected or app deleted</td></tr>
-          <tr><td>Video metadata (title, status, analytics)</td><td>Until you delete the record or your account</td></tr>
-          <tr><td>Generated video files</td><td>30 days after creation (auto-cleaned)</td></tr>
-          <tr><td>Application logs</td><td>7 days rolling (auto-purged)</td></tr>
-          <tr><td>Account information</td><td>Until account deletion, then 30 days</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="children">
-      <h2><span class="sec-num">10</span> Children's Privacy</h2>
-      <p>Người Tỉnh Thức is not directed at children under the age of 13 (or 16 in the EU). We do not knowingly collect personal information from children. If you believe we have inadvertently collected information from a child, please contact us immediately and we will delete such information promptly.</p>
-    </section>
-
-    <section id="cookies">
-      <h2><span class="sec-num">11</span> Cookies &amp; Tracking</h2>
-      <p>The Người Tỉnh Thức web dashboard may use session cookies for authentication and to maintain your logged-in state. We do not use tracking cookies, advertising cookies, or third-party analytics cookies. You can disable cookies in your browser settings, though this may affect application functionality.</p>
-    </section>
-
-    <section id="changes">
-      <h2><span class="sec-num">12</span> Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. When we make material changes, we will update the "Last Updated" date at the top of this page and notify users through the application. Your continued use of Người Tỉnh Thức after changes become effective constitutes acceptance of the revised policy.</p>
-    </section>
-
-    <section id="contact">
-      <h2><span class="sec-num">13</span> Contact Us</h2>
-      <p>If you have questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact us:</p>
-      <div class="contact-box">
-        <p><strong>Người Tỉnh Thức</strong></p>
-        <p style="margin-top:12px">📧 Email: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
-        <p>📧 Support: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
-        <p style="margin-top:16px;font-size:0.85rem;color:var(--muted2)">We aim to respond to all privacy-related inquiries within 30 business days.</p>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<footer>
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="deletion.html">🗑️ Data Deletion</a>
-    <a href="mailto:xoipham68@gmail.com">Contact</a>
-  </div>
-  <p class="footer-copy">© 2025 Người Tỉnh Thức. All rights reserved.</p>
-</footer>
+<footer class="site"><div class="wrap">
+  InsightHub — a personal tool operated by an individual creator.
+  <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/deletion.html">Data Deletion</a>
+</div></footer>
 
 </body>
 </html>

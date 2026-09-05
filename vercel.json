@@ -11,7 +11,9 @@
     { "src": "/deletion", "dest": "/deletion.html" },
     { "src": "/deletion/", "dest": "/deletion.html" },
     { "src": "/data-deletion", "dest": "/deletion.html" },
-    { "src": "/data-deletion/", "dest": "/deletion.html" }
+    { "src": "/data-deletion/", "dest": "/deletion.html" },
+    { "src": "/callback", "dest": "/callback.html" },
+    { "src": "/callback/", "dest": "/callback.html" }
   ],
   "headers": [
     {
