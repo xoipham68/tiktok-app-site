@@ -1,445 +1,86 @@
-﻿<!DOCTYPE html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xóa Dữ Liệu Người Dùng — Người Tỉnh Thức</title>
-  <meta name="description" content="Yêu cầu xóa dữ liệu cá nhân của bạn khỏi ứng dụng Người Tỉnh Thức (Người Tỉnh Thức). Chúng tôi cam kết xử lý trong vòng 30 ngày." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0a0a0f; --bg2: #11111a; --bg3: #1a1a28;
-      --accent: #7c3aed; --accent2: #a855f7;
-      --green: #10b981; --red: #ef4444; --yellow: #f59e0b;
-      --text: #f1f5f9; --muted: #94a3b8; --muted2: #64748b;
-      --border: rgba(124,58,237,0.2); --radius: 12px;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; }
-
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(20px); background: rgba(10,10,15,0.9);
-      border-bottom: 1px solid var(--border);
-      padding: 0 clamp(16px,5vw,80px);
-      display: flex; align-items: center; justify-content: space-between; height: 60px;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1rem; }
-    .logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-    .nav-links { display: flex; gap: 6px; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; padding: 6px 12px; border-radius: 8px; transition: all .2s; }
-    .nav-links a:hover { color: var(--text); background: var(--bg3); }
-    .nav-links a.active { color: var(--accent2); }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, rgba(239,68,68,0.12) 0%, rgba(124,58,237,0.06) 100%);
-      border-bottom: 1px solid rgba(239,68,68,0.2);
-      padding: 64px clamp(16px,5vw,80px) 52px;
-      text-align: center;
-    }
-    .hero .label {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3);
-      color: #fca5a5; font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
-      text-transform: uppercase; padding: 4px 14px; border-radius: 100px; margin-bottom: 20px;
-    }
-    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 1rem; max-width: 560px; margin: 0 auto; }
-    .hero .updated {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--bg3); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 16px; font-size: 0.82rem; color: var(--muted); margin-top: 22px;
-    }
-
-    /* Main layout */
-    .container { max-width: 780px; margin: 0 auto; padding: 60px clamp(16px,5vw,48px); }
-
-    /* Steps */
-    .steps { display: grid; gap: 20px; margin: 32px 0; }
-    .step {
-      display: flex; gap: 16px; align-items: flex-start;
-      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px 24px; transition: border-color .2s;
-    }
-    .step:hover { border-color: var(--accent2); }
-    .step-num {
-      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; font-weight: 800; color: white;
-    }
-    .step-body h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
-    .step-body p { color: var(--muted); font-size: 0.875rem; margin: 0; }
-    .step-body a { color: var(--accent2); text-decoration: none; }
-    .step-body a:hover { text-decoration: underline; }
-    .step-body code { background: var(--bg3); padding: 2px 7px; border-radius: 5px; font-size: 0.82rem; color: var(--accent2); }
-
-    /* Request form */
-    .request-card {
-      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(168,85,247,0.05));
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 32px; margin: 32px 0;
-    }
-    .request-card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
-    .request-card .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
-
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-    .form-group input, .form-group textarea, .form-group select {
-      width: 100%; padding: 11px 14px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04);
-      color: var(--text); font-family: inherit; font-size: 0.9rem;
-      transition: border-color .2s; outline: none;
-    }
-    .form-group input:focus, .form-group textarea:focus {
-      border-color: var(--accent2); background: rgba(168,85,247,.06);
-    }
-    .form-group textarea { min-height: 90px; resize: vertical; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
-
-    .btn-submit {
-      width: 100%; padding: 13px 24px; border-radius: 10px; border: none; cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: white; font-family: inherit; font-size: 0.95rem; font-weight: 600;
-      transition: opacity .2s, transform .15s; margin-top: 4px;
-    }
-    .btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
-    .btn-submit:active { transform: translateY(0); }
-    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-    /* Success / Error messages */
-    #form-result { margin-top: 14px; padding: 14px 18px; border-radius: 10px; font-size: 0.9rem; display: none; }
-    #form-result.success { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); color: #6ee7b7; }
-    #form-result.error { background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.3); color: #fca5a5; }
-
-    /* Info cards */
-    .info-card {
-      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px 24px; margin: 20px 0;
-    }
-    .info-card.green { border-color: rgba(16,185,129,.3); background: rgba(16,185,129,.06); }
-    .info-card .ic-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; color: var(--accent2); }
-    .info-card.green .ic-title { color: var(--green); }
-    .info-card ul { margin: 0 0 0 16px; }
-    .info-card ul li { color: var(--muted); font-size: 0.875rem; margin-bottom: 5px; }
-    .info-card p { color: var(--muted); font-size: 0.875rem; margin: 0; }
-
-    /* Section title */
-    .section-title {
-      font-size: 1.3rem; font-weight: 700; margin: 48px 0 16px;
-      padding-bottom: 12px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .section-title .icon { font-size: 1.3rem; }
-
-    /* Status check */
-    .status-box {
-      background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; margin: 20px 0;
-    }
-    .status-box h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; }
-    .status-row { display: flex; gap: 10px; align-items: center; }
-    .status-row input {
-      flex: 1; padding: 10px 14px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04);
-      color: var(--text); font-size: 0.875rem; font-family: inherit; outline: none;
-    }
-    .status-row input:focus { border-color: var(--accent2); }
-    .btn-check {
-      padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg3); color: var(--text); font-family: inherit; font-size: 0.875rem;
-      cursor: pointer; white-space: nowrap; transition: all .2s;
-    }
-    .btn-check:hover { border-color: var(--accent2); color: var(--accent2); }
-    #status-result { margin-top: 12px; font-size: 0.875rem; color: var(--muted); }
-
-    /* Timeline */
-    .timeline { margin: 20px 0; display: grid; gap: 10px; }
-    .tl-item { display: flex; gap: 14px; align-items: flex-start; }
-    .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent2); margin-top: 6px; flex-shrink: 0; }
-    .tl-dot.done { background: var(--green); }
-    .tl-body p { font-size: 0.875rem; color: var(--muted); margin: 0; }
-    .tl-body strong { color: var(--text); }
-
-    footer {
-      background: var(--bg2); border-top: 1px solid var(--border);
-      padding: 32px clamp(16px,5vw,80px);
-      display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;
-    }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-    .footer-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; transition: color .2s; }
-    .footer-links a:hover { color: var(--accent2); }
-    .footer-copy { font-size: 0.78rem; color: var(--muted2); }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data Deletion — InsightHub</title>
+<meta name="description" content="How to revoke InsightHub's access and have any stored data deleted, for TikTok, YouTube and Meta accounts." />
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
-<nav>
-  <a class="logo" href="index.html"><div class="logo-icon">💡</div> Người Tỉnh Thức</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="deletion.html" class="active">Data Deletion</a>
-  </div>
-</nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">InsightHub</a>
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+  <a href="/deletion.html">Data Deletion</a>
+</div></header>
 
-<div class="hero">
-  <div class="label">🗑️ Data Deletion</div>
-  <h1>Xóa Dữ Liệu Của Bạn</h1>
-  <p>Bạn có quyền yêu cầu xóa toàn bộ dữ liệu cá nhân mà Người Tỉnh Thức đang lưu trữ. Chúng tôi cam kết xử lý trong vòng <strong>30 ngày</strong>.</p>
-  <div class="updated">📅 Cập nhật: Tháng 5, 2025 &nbsp;|&nbsp; Tuân thủ: Meta Platform Policy · GDPR</div>
+<main>
+
+<h1>Data Deletion</h1>
+<p class="lead">How to revoke this application's access and have everything it stored deleted.</p>
+<p class="meta">Last updated: 5 September 2026 &nbsp;·&nbsp; Contact: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
+
+<div class="box">
+  <h3>Context</h3>
+  <p style="margin-bottom:0">
+    InsightHub is a single-operator tool. The only account data it can ever hold belongs to the
+    person operating it, and it is stored on that person's own computer — there is no server and no
+    cloud database. See the <a href="/privacy.html">Privacy Policy</a>.
+  </p>
 </div>
 
-<div class="container">
+<h2>What may be stored</h2>
+<table>
+  <tr><th style="width:44%">Item</th><th>Where</th></tr>
+  <tr><td>OAuth access token and refresh token for each connected account</td><td>Local database file / local configuration file</td></tr>
+  <tr><td>Account identifier and username of each connected account</td><td>Local database file</td></tr>
+  <tr><td>Upload logs and public statistics of videos published by the operator</td><td>Local database file / local log files</td></tr>
+</table>
+<p>Nothing belonging to any other person is stored, so no other person has data here to delete.</p>
 
-  <!-- What we store -->
-  <div class="section-title"><span class="icon">📦</span> Dữ Liệu Chúng Tôi Có Thể Lưu</div>
-  <div class="info-card">
-    <div class="ic-title">Khi bạn kết nối tài khoản Facebook/Meta</div>
-    <ul>
-      <li><strong>Page Access Token</strong> — Mã xác thực để đăng video lên Facebook Page của bạn (lưu trong .env cục bộ)</li>
-      <li><strong>Page ID &amp; User ID</strong> — ID định danh Page/tài khoản Meta</li>
-      <li><strong>Tên Page &amp; thông tin cơ bản</strong> — Hiển thị trong dashboard</li>
-      <li><strong>Lịch sử upload</strong> — Log các lần đăng video (lưu trong result.json cục bộ)</li>
-    </ul>
-  </div>
+<h2>Option 1 — revoke access yourself (takes effect immediately)</h2>
+<table>
+  <tr><th style="width:20%">Platform</th><th>Where to revoke</th></tr>
+  <tr><td>TikTok</td><td>TikTok app → <em>Profile → Menu → Settings and privacy → Security &amp; permissions → Manage app permissions</em> → remove InsightHub</td></tr>
+  <tr><td>YouTube / Google</td><td><a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> → remove access</td></tr>
+  <tr><td>Facebook</td><td>Facebook → <em>Settings &amp; privacy → Settings → Business integrations</em> → remove</td></tr>
+</table>
+<p>
+  Revoking access invalidates the stored tokens immediately, so they can no longer be used even
+  before the local copies are erased.
+</p>
 
-  <div class="info-card green">
-    <div class="ic-title">✅ Chúng tôi KHÔNG lưu</div>
-    <ul>
-      <li>Danh sách bạn bè, tin nhắn riêng tư, thông tin cá nhân của followers</li>
-      <li>Dữ liệu thanh toán hoặc thẻ tín dụng</li>
-      <li>Mật khẩu Facebook</li>
-      <li>Dữ liệu của người dùng khác — ứng dụng chỉ đăng nội dung lên Page của bạn</li>
-    </ul>
-  </div>
+<h2>Option 2 — request deletion</h2>
+<p>
+  Email <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a> with the subject
+  <strong>"Data deletion request"</strong>, stating which platform and which account.
+  Each account is stored separately, so a request can name one account or all of them. The request will be completed <strong>within 30 days</strong>, and a confirmation will be sent
+  once it is done.
+</p>
 
-  <!-- How to request deletion -->
-  <div class="section-title"><span class="icon">📋</span> Cách Yêu Cầu Xóa Dữ Liệu</div>
+<h2>What deletion consists of</h2>
+<ul>
+  <li>The stored access token and refresh token are erased from the local database and configuration file.</li>
+  <li>The link between the channel and that account is removed.</li>
+  <li>Stored account identifiers and usernames are erased.</li>
+  <li>Upload logs relating to that account are erased.</li>
+</ul>
+<p>
+  Videos already published remain on the platform under the operator's own account; they can be
+  deleted there directly, using that platform's own controls.
+</p>
 
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-body">
-        <h3>Điền form bên dưới</h3>
-        <p>Cung cấp email và Facebook User ID (hoặc Page ID) để chúng tôi xác định dữ liệu cần xóa.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-body">
-        <h3>Nhận mã xác nhận</h3>
-        <p>Sau khi gửi, bạn sẽ nhận được <strong>mã xác nhận</strong> và email xác nhận trong vòng <strong>24 giờ</strong>.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-body">
-        <h3>Chúng tôi xử lý yêu cầu</h3>
-        <p>Toàn bộ dữ liệu liên quan đến tài khoản của bạn sẽ bị xóa trong vòng <strong>30 ngày</strong>.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-body">
-        <h3>Xác nhận hoàn tất</h3>
-        <p>Bạn có thể kiểm tra trạng thái yêu cầu bất cứ lúc nào bằng mã xác nhận.</p>
-      </div>
-    </div>
-  </div>
+<h2>Contact</h2>
+<p><a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
 
-  <!-- Request form -->
-  <div class="request-card">
-    <h2>🗑️ Gửi Yêu Cầu Xóa Dữ Liệu</h2>
-    <p class="sub">Điền thông tin bên dưới. Chúng tôi sẽ xác nhận và xóa dữ liệu của bạn trong vòng 30 ngày.</p>
+</main>
 
-    <form id="deletion-form" onsubmit="submitDeletion(event)">
-      <div class="form-row">
-        <div class="form-group">
-          <label>Email liên hệ *</label>
-          <input type="email" id="del-email" placeholder="your@email.com" required />
-        </div>
-        <div class="form-group">
-          <label>Facebook User ID hoặc Page ID</label>
-          <input type="text" id="del-fbid" placeholder="Ví dụ: 1170875991831818" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Dữ liệu muốn xóa *</label>
-        <select id="del-type" style="width:100%;padding:11px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font-size:0.9rem;outline:none">
-          <option value="all">Tất cả dữ liệu (xóa hoàn toàn)</option>
-          <option value="token">Chỉ xóa Access Token</option>
-          <option value="logs">Chỉ xóa lịch sử upload</option>
-          <option value="account">Xóa tài khoản và tất cả dữ liệu</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Lý do (tùy chọn)</label>
-        <textarea id="del-reason" placeholder="Cho chúng tôi biết lý do để cải thiện dịch vụ..."></textarea>
-      </div>
-
-      <div class="info-card" style="margin:16px 0 20px">
-        <div class="ic-title">Xác nhận</div>
-        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:0.875rem;color:var(--muted)">
-          <input type="checkbox" id="del-confirm" required style="width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:var(--accent2)" />
-          <span>Tôi xác nhận muốn xóa dữ liệu của mình và hiểu rằng hành động này <strong style="color:var(--text)">không thể hoàn tác</strong>.</span>
-        </label>
-      </div>
-
-      <button type="submit" class="btn-submit" id="btn-submit-del">
-        🗑️ Gửi Yêu Cầu Xóa Dữ Liệu
-      </button>
-      <div id="form-result"></div>
-    </form>
-  </div>
-
-  <!-- Check status -->
-  <div class="section-title"><span class="icon">🔍</span> Kiểm Tra Trạng Thái</div>
-  <div class="status-box">
-    <h3>Tra cứu yêu cầu đã gửi</h3>
-    <div class="status-row">
-      <input type="text" id="status-code" placeholder="Nhập mã xác nhận (ví dụ: DEL-2025-ABC123)" />
-      <button class="btn-check" onclick="checkStatus()">Kiểm tra</button>
-    </div>
-    <div id="status-result"></div>
-  </div>
-
-  <!-- Timeline -->
-  <div class="section-title"><span class="icon">⏱️</span> Quy Trình Xử Lý</div>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-dot done"></div>
-      <div class="tl-body">
-        <strong>Ngay lập tức</strong>
-        <p>Yêu cầu được ghi nhận, mã xác nhận được tạo và gửi qua email</p>
-      </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-body">
-        <strong>Trong 24 giờ</strong>
-        <p>Access Token của bạn bị thu hồi và xóa khỏi hệ thống</p>
-      </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-body">
-        <strong>Trong 7 ngày</strong>
-        <p>Toàn bộ log, lịch sử upload, và dữ liệu liên quan bị xóa khỏi database</p>
-      </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-dot"></div>
-      <div class="tl-body">
-        <strong>Trong 30 ngày</strong>
-        <p>Xác nhận hoàn tất — tất cả bản sao lưu cũng đã được xóa</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Contact -->
-  <div class="section-title"><span class="icon">📧</span> Liên Hệ Trực Tiếp</div>
-  <div class="info-card" style="border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.06)">
-    <div class="ic-title">Nếu bạn có câu hỏi</div>
-    <p>Gửi email trực tiếp đến: <a href="mailto:xoipham68@gmail.com" style="color:var(--accent2)">xoipham68@gmail.com</a></p>
-    <p style="margin-top:8px">Tiêu đề email: <code style="background:var(--bg3);padding:2px 8px;border-radius:5px;font-size:0.82rem;color:var(--accent2)">[Xóa dữ liệu] Facebook User ID của bạn</code></p>
-    <p style="margin-top:8px;font-size:0.82rem;color:var(--muted2)">Thời gian phản hồi: trong vòng 2 ngày làm việc</p>
-  </div>
-
-</div>
-
-<footer>
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="deletion.html">Data Deletion</a>
-    <a href="mailto:xoipham68@gmail.com">Contact</a>
-  </div>
-  <p class="footer-copy">© 2025 Người Tỉnh Thức (Người Tỉnh Thức). All rights reserved.</p>
-</footer>
-
-<script>
-// ── Form submission ───────────────────────────────────────────────────────────
-async function submitDeletion(e) {
-  e.preventDefault();
-  const btn = document.getElementById('btn-submit-del');
-  const result = document.getElementById('form-result');
-  const email  = document.getElementById('del-email').value.trim();
-  const fbId   = document.getElementById('del-fbid').value.trim();
-  const type   = document.getElementById('del-type').value;
-  const reason = document.getElementById('del-reason').value.trim();
-
-  if (!email) { showResult('error', '❌ Vui lòng nhập email liên hệ.'); return; }
-
-  btn.disabled = true;
-  btn.textContent = '⏳ Đang xử lý...';
-  showResult('', '');
-
-  // Tạo mã xác nhận duy nhất
-  const code = 'DEL-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2,9).toUpperCase();
-  const timestamp = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
-
-  // Mở mailto với nội dung đã điền sẵn
-  const subject = encodeURIComponent(`[Xóa dữ liệu] Yêu cầu từ ${email} - ${code}`);
-  const body = encodeURIComponent(
-    `Yêu cầu xóa dữ liệu\n` +
-    `========================\n` +
-    `Mã xác nhận : ${code}\n` +
-    `Thời gian   : ${timestamp}\n` +
-    `Email       : ${email}\n` +
-    `Facebook ID : ${fbId || 'Không cung cấp'}\n` +
-    `Loại xóa    : ${type}\n` +
-    `Lý do       : ${reason || 'Không cung cấp'}\n\n` +
-    `Vui lòng xử lý yêu cầu này trong vòng 30 ngày theo Meta Platform Policy.\n`
-  );
-  window.location.href = `mailto:xoipham68@gmail.com?subject=${subject}&body=${body}`;
-
-  // Hiện kết quả thành công
-  setTimeout(() => {
-    showResult('success',
-      `✅ Yêu cầu của bạn đã được ghi nhận!<br>` +
-      `<strong>Mã xác nhận: ${code}</strong><br>` +
-      `Lưu mã này để kiểm tra trạng thái sau. Chúng tôi sẽ phản hồi qua email <strong>${email}</strong> trong vòng 24 giờ.`
-    );
-    btn.disabled = false;
-    btn.textContent = '🗑️ Gửi Yêu Cầu Xóa Dữ Liệu';
-    document.getElementById('deletion-form').reset();
-  }, 1000);
-}
-
-function showResult(type, msg) {
-  const el = document.getElementById('form-result');
-  el.className = type;
-  el.innerHTML = msg;
-  el.style.display = msg ? 'block' : 'none';
-}
-
-// ── Status check ──────────────────────────────────────────────────────────────
-function checkStatus() {
-  const code = document.getElementById('status-code').value.trim();
-  const el   = document.getElementById('status-result');
-  if (!code) { el.innerHTML = '<span style="color:#fca5a5">❌ Vui lòng nhập mã xác nhận.</span>'; return; }
-  if (!code.startsWith('DEL-')) {
-    el.innerHTML = '<span style="color:#fca5a5">❌ Mã xác nhận không đúng định dạng. Ví dụ: DEL-2025-ABC123</span>';
-    return;
-  }
-  // Hướng dẫn kiểm tra qua email
-  el.innerHTML = `
-    <div style="margin-top:12px;padding:14px 18px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:0.875rem">
-      📧 Mã <strong>${code}</strong> đã được ghi nhận.<br>
-      Trạng thái chi tiết đã được gửi qua email của bạn.<br>
-      Nếu không nhận được email, vui lòng liên hệ 
-      <a href="mailto:xoipham68@gmail.com?subject=Kiểm tra trạng thái ${code}" style="color:var(--accent2)">xoipham68@gmail.com</a> 
-      với tiêu đề: <strong>Kiểm tra trạng thái ${code}</strong>
-    </div>`;
-}
-</script>
+<footer class="site"><div class="wrap">
+  InsightHub — a personal tool operated by an individual creator.
+  <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/deletion.html">Data Deletion</a>
+</div></footer>
 
 </body>
 </html>

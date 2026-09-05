@@ -1,383 +1,108 @@
-﻿<!DOCTYPE html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms of Service — Người Tỉnh Thức</title>
-  <meta name="description" content="Terms of Service for Người Tỉnh Thức - professional content publishing platform. Read our terms, acceptable use policy, and user responsibilities." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0a0a0f; --bg2: #11111a; --bg3: #1a1a28;
-      --accent: #7c3aed; --accent2: #a855f7;
-      --text: #f1f5f9; --muted: #94a3b8; --muted2: #64748b;
-      --border: rgba(124,58,237,0.2); --radius: 12px;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(20px); background: rgba(10,10,15,0.9);
-      border-bottom: 1px solid var(--border);
-      padding: 0 clamp(16px,5vw,80px);
-      display: flex; align-items: center; justify-content: space-between; height: 60px;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 1rem; }
-    .logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
-    .nav-links { display: flex; gap: 6px; }
-    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; padding: 6px 12px; border-radius: 8px; transition: all .2s; }
-    .nav-links a:hover { color: var(--text); background: var(--bg3); }
-    .nav-links a.active { color: var(--accent2); }
-
-    .hero-banner {
-      background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(168,85,247,0.05) 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 60px clamp(16px,5vw,80px) 50px;
-    }
-    .hero-banner .label {
-      display: inline-block; background: rgba(124,58,237,0.15); border: 1px solid var(--border);
-      color: var(--accent2); font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px;
-      text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 16px;
-    }
-    .hero-banner h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
-    .hero-banner p { color: var(--muted); font-size: 1rem; max-width: 600px; }
-    .effective-date { display: inline-flex; align-items: center; gap: 8px; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; font-size: 0.82rem; color: var(--muted); margin-top: 20px; }
-
-    .layout {
-      display: grid; grid-template-columns: 240px 1fr; gap: 48px;
-      max-width: 1100px; margin: 0 auto; padding: 60px clamp(16px,5vw,48px);
-      align-items: start;
-    }
-    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } }
-
-    .sidebar {
-      position: sticky; top: 80px; align-self: start;
-      max-height: calc(100vh - 100px); overflow-y: auto;
-      z-index: 10;
-      background: var(--bg); border-radius: var(--radius);
-      padding: 20px; border: 1px solid var(--border);
-    }
-    .sidebar::-webkit-scrollbar { width: 4px; }
-    .sidebar::-webkit-scrollbar-track { background: transparent; }
-    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-    .sidebar-title { font-size: 0.72rem; font-weight: 700; color: var(--muted2); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
-    .sidebar nav a {
-      display: block; padding: 7px 10px; border-radius: 8px;
-      text-decoration: none; color: var(--muted); font-size: 0.8rem;
-      transition: all .2s; border-left: 2px solid transparent; margin-bottom: 1px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .sidebar nav a:hover { color: var(--text); background: var(--bg3); border-left-color: var(--accent2); }
-
-    .content section { margin-bottom: 52px; scroll-margin-top: 100px; }
-    .content { min-width: 0; }
-    .content h2 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
-    .content h2 .sec-num { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; color: white; flex-shrink: 0; }
-    .content h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin: 20px 0 8px; }
-    .content p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
-    .content ul { margin: 8px 0 12px 20px; }
-    .content ul li { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
-    .content strong { color: var(--text); }
-    .content a { color: var(--accent2); text-decoration: none; }
-    .content a:hover { text-decoration: underline; }
-
-    .info-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 16px 0; }
-    .info-card.warn { border-color: #f59e0b; background: rgba(245,158,11,0.06); }
-    .info-card.danger { border-color: #ef4444; background: rgba(239,68,68,0.06); }
-    .info-card .ic-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
-    .info-card.warn .ic-title { color: #f59e0b; }
-    .info-card.danger .ic-title { color: #ef4444; }
-    .info-card.highlight { border-color: var(--accent2); background: rgba(124,58,237,0.08); }
-    .info-card.highlight .ic-title { color: var(--accent2); }
-
-    .contact-box { background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(168,85,247,0.06)); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
-
-    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 32px clamp(16px,5vw,80px); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-    .footer-links a { text-decoration: none; color: var(--muted); font-size: 0.85rem; transition: color .2s; }
-    .footer-links a:hover { color: var(--accent2); }
-    .footer-copy { font-size: 0.78rem; color: var(--muted2); }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Terms of Service — InsightHub</title>
+<meta name="description" content="Terms of service for InsightHub, a personal publishing tool operated by one individual creator." />
+<link rel="stylesheet" href="/style.css" />
 </head>
 <body>
 
-<nav>
-  <a class="logo" href="index.html"><div class="logo-icon">💡</div> Người Tỉnh Thức</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html" class="active">Terms of Service</a>
-  </div>
-</nav>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">InsightHub</a>
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+  <a href="/deletion.html">Data Deletion</a>
+</div></header>
 
-<div class="hero-banner">
-  <div class="label">Legal</div>
-  <h1>Terms of Service</h1>
-  <p>Please read these Terms of Service carefully before using Người Tỉnh Thức. By using the Platform, you agree to be bound by these terms.</p>
-  <div class="effective-date">📅 Effective Date: January 1, 2025 &nbsp;|&nbsp; Last Updated: May 14, 2025</div>
+<main>
+
+<h1>Terms of Service</h1>
+<p class="lead">The terms under which InsightHub is operated.</p>
+<p class="meta">Effective: 5 September 2026 &nbsp;·&nbsp; Last updated: 5 September 2026 &nbsp;·&nbsp; Contact: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
+
+<div class="box">
+  <h3>Note on the form of this document</h3>
+  <p style="margin-bottom:0">
+    InsightHub is <strong>not offered to the public</strong>: there is no sign-up and there are no
+    users other than the operator. These terms therefore state the commitments the operator makes
+    about how the application behaves, rather than granting a licence to third parties.
+  </p>
 </div>
 
-<div class="layout">
+<h2>1. What the application is</h2>
+<p>
+  A self-hosted tool that produces short-form videos and publishes them, through official platform
+  APIs, to social media accounts owned by the person operating it. It runs on that person's own
+  computer and is not accessible to anyone else.
+</p>
 
-  <aside class="sidebar">
-    <div class="sidebar-title">On this page</div>
-    <nav>
-      <a href="#agreement">1. Agreement to Terms</a>
-      <a href="#description">2. Service Description</a>
-      <a href="#eligibility">3. Eligibility</a>
-      <a href="#account">4. Account & Access</a>
-      <a href="#acceptable-use">5. Acceptable Use</a>
-      <a href="#prohibited">6. Prohibited Content</a>
-      <a href="#platform-compliance">7. Platform Compliance</a>
-      <a href="#tiktok-terms">8. TikTok-Specific Terms</a>
-      <a href="#intellectual-property">9. Intellectual Property</a>
-      <a href="#disclaimer">10. Disclaimers</a>
-      <a href="#liability">11. Limitation of Liability</a>
-      <a href="#indemnification">12. Indemnification</a>
-      <a href="#termination">13. Termination</a>
-      <a href="#governing-law">14. Governing Law</a>
-      <a href="#changes">15. Changes to Terms</a>
-      <a href="#contact">16. Contact Us</a>
-    </nav>
-  </aside>
+<h2>2. Content published through it</h2>
+<ul>
+  <li>Scripts are original, drafted with AI assistance and reviewed by the operator before production.</li>
+  <li>Voiceover is synthetic speech. Visuals are AI-generated images or licensed stock media. Music is royalty-free.</li>
+  <li>No third party's video, audio, or footage is re-uploaded or redistributed.</li>
+  <li>Every upload is flagged as AI-generated using the platform's own disclosure field
+      (for TikTok, <code>post_info.is_aigc</code>).</li>
+</ul>
 
-  <main class="content">
+<h2>3. Editorial nature of the content</h2>
+<p>
+  The videos are general educational and informational content. They are <strong>not</strong>
+  professional financial, legal, medical, or career advice, and should not be relied on as such.
+  Viewers should verify anything important against an authoritative source before acting on it.
+</p>
 
-    <section id="agreement">
-      <h2><span class="sec-num">1</span> Agreement to Terms</h2>
-      <p>These Terms of Service ("Terms") constitute a legally binding agreement between you ("User," "you," or "your") and Người Tỉnh Thức ("we," "our," or "us") governing your access to and use of the Người Tỉnh Thức platform and related services (collectively, the "Service").</p>
-      <p>By accessing or using the Service, you confirm that you have read, understood, and agree to these Terms and our <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the Service.</p>
-      <div class="info-card highlight">
-        <div class="ic-title">Important</div>
-        <p style="margin:0;font-size:0.9rem;color:var(--muted)">These Terms include an important <a href="#liability">Limitation of Liability</a> clause and require compliance with all connected social media platform terms of service.</p>
-      </div>
-    </section>
+<h2>4. Platform compliance</h2>
+<p>The operator commits to:</p>
+<ul>
+  <li>following the Community Guidelines, Terms of Service, and developer policies of every platform used, including TikTok;</li>
+  <li>using each platform's API only for the purpose declared during app review;</li>
+  <li>publishing only to accounts the operator owns — several of them, each authorized individually through TikTok's own screen, and each publishing its own distinct content;</li>
+  <li>respecting API rate limits and not attempting to circumvent platform restrictions;</li>
+  <li>not using the API to spam, mislead, impersonate anyone, or artificially inflate engagement.</li>
+</ul>
 
-    <section id="description">
-      <h2><span class="sec-num">2</span> Service Description</h2>
-      <p>Người Tỉnh Thức is a professional digital media platform that creates and distributes expert-curated short-form video content across social media platforms. Our editorial team of experienced specialists produces content covering personal finance, career development, health, and everyday life skills. The Service enables us to:</p>
-      <ul>
-        <li>Manage our editorial content calendar and publishing schedule</li>
-        <li>Distribute professionally produced videos to TikTok, YouTube, Instagram, and Facebook</li>
-        <li>Track performance analytics from our connected platform accounts</li>
-        <li>Maintain consistent publishing across multiple platforms simultaneously</li>
-      </ul>
-      <p>The Service is operated exclusively for publishing Người Tỉnh Thức's own editorially-produced content. All content is created, reviewed, and approved by our in-house editorial team before publication.</p>
-    </section>
+<h2>5. TikTok-specific terms</h2>
+<ul>
+  <li>Access is requested through TikTok Login Kit and used with the Content Posting API.</li>
+  <li>The scopes requested are <code>user.info.basic</code>, <code>video.upload</code> and <code>video.publish</code>, and nothing beyond them.</li>
+  <li>Data received from TikTok is used solely to complete an upload the operator initiated, is stored locally, and is never sold or transferred to a third party.</li>
+  <li>The operator may revoke this application's access at any time from TikTok's account settings.</li>
+  <li>Where TikTok restricts the visibility available to the application, the application uses only a
+      privacy level that TikTok reports as permitted for the account; it does not attempt to publish
+      publicly when TikTok has not granted that.</li>
+</ul>
 
-    <section id="eligibility">
-      <h2><span class="sec-num">3</span> Eligibility</h2>
-      <p>To use Người Tỉnh Thức, you must:</p>
-      <ul>
-        <li>Be at least <strong>18 years of age</strong> (or the age of majority in your jurisdiction)</li>
-        <li>Have the legal capacity to enter into a binding agreement</li>
-        <li>Not be prohibited from using the Service under applicable law</li>
-        <li>Hold valid accounts on any social media platform you connect to the Service</li>
-        <li>Comply with the terms of service of each connected platform</li>
-      </ul>
-      <p>By using the Service, you represent and warrant that you meet all eligibility requirements.</p>
-    </section>
+<h2>6. Intellectual property</h2>
+<p>
+  The published videos, and the software itself, belong to the operator. Stock media is used under
+  the licence granted by its provider. Trademarks belonging to TikTok, YouTube, and Meta remain the
+  property of their respective owners; their use here is descriptive only and does not imply
+  endorsement or affiliation.
+</p>
 
-    <section id="account">
-      <h2><span class="sec-num">4</span> Account &amp; Access</h2>
-      <h3>4.1 Platform Account Authorization</h3>
-      <p>To publish content, you must authorize Người Tỉnh Thức to access your social media accounts via OAuth. By granting authorization, you permit us to:</p>
-      <ul>
-        <li>Upload and publish video content on your behalf</li>
-        <li>Read basic account information (username, account ID) necessary for publishing</li>
-        <li>Retrieve performance analytics from your channels</li>
-      </ul>
-      <h3>4.2 Your Responsibility</h3>
-      <p>You are solely responsible for:</p>
-      <ul>
-        <li>All content published through the Service on your accounts</li>
-        <li>Maintaining the security of your connected account credentials</li>
-        <li>Ensuring your use complies with each platform's terms of service</li>
-        <li>Revoking access if you suspect unauthorized use</li>
-      </ul>
-      <h3>4.3 Account Security</h3>
-      <p>You are responsible for keeping your account credentials and access tokens confidential. Do not share access tokens with unauthorized parties. We are not liable for unauthorized use resulting from your failure to secure them.</p>
-    </section>
+<h2>7. No warranty</h2>
+<p>
+  The application is provided as-is for the operator's own use. No warranty of any kind is offered
+  to any third party, because it is not offered to third parties.
+</p>
 
-    <section id="acceptable-use">
-      <h2><span class="sec-num">5</span> Acceptable Use</h2>
-      <p>You agree to use Người Tỉnh Thức only for lawful purposes. Permitted uses include:</p>
-      <ul>
-        <li>Viewing and engaging with our published content across platforms</li>
-        <li>Sharing our content through official platform sharing features</li>
-        <li>Using our platform management tools for legitimate content scheduling purposes</li>
-      </ul>
-      <div class="info-card warn">
-        <div class="ic-title">⚠️ Important Restriction</div>
-        <p style="margin:0;font-size:0.9rem;color:var(--muted)">All content published through this platform is reviewed for accuracy and compliance with platform policies. <strong>You are responsible for all content published through your connected accounts.</strong></p>
-      </div>
-    </section>
+<h2>8. Changes</h2>
+<p>
+  Updated terms will be published on this page with a new "Last updated" date.
+</p>
 
-    <section id="prohibited">
-      <h2><span class="sec-num">6</span> Prohibited Content &amp; Activities</h2>
-      <p>You must NOT use Người Tỉnh Thức to create, distribute, or publish content that:</p>
-      <div class="info-card danger">
-        <div class="ic-title">🚫 Prohibited Content</div>
-        <ul style="margin:0">
-          <li>Is illegal under applicable local, national, or international law</li>
-          <li>Contains hate speech, discrimination, or promotes violence against individuals or groups</li>
-          <li>Sexually exploits minors (CSAM) or depicts non-consensual sexual acts</li>
-          <li>Constitutes harassment, bullying, or targeted abuse of individuals</li>
-          <li>Infringes third-party intellectual property rights (copyright, trademark)</li>
-          <li>Contains misinformation that could cause real-world harm</li>
-          <li>Promotes dangerous activities, self-harm, or suicide</li>
-          <li>Constitutes spam, coordinated inauthentic behavior, or platform manipulation</li>
-          <li>Contains malware, phishing content, or deceptive links</li>
-          <li>Impersonates individuals, organizations, or brands without authorization</li>
-          <li>Violates any platform's community guidelines or terms of service</li>
-        </ul>
-      </div>
-      <p>You also must NOT:</p>
-      <ul>
-        <li>Use the Service to access platform APIs in ways that violate their terms</li>
-        <li>Circumvent platform rate limits in bad faith</li>
-        <li>Attempt to reverse-engineer, hack, or disrupt the Service</li>
-        <li>Use the Service for competitive intelligence against us</li>
-        <li>Resell or sublicense access to the Service without written permission</li>
-      </ul>
-    </section>
+<h2>9. Contact</h2>
+<p><a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
 
-    <section id="platform-compliance">
-      <h2><span class="sec-num">7</span> Social Media Platform Compliance</h2>
-      <p>By using Người Tỉnh Thức, you agree to comply with the terms of service and community guidelines of each connected platform:</p>
-      <ul>
-        <li><strong>TikTok</strong>: <a href="https://www.tiktok.com/legal/terms-of-service" target="_blank" rel="noopener">TikTok Terms of Service</a> and Community Guidelines</li>
-        <li><strong>YouTube</strong>: <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and Community Guidelines</li>
-        <li><strong>Instagram</strong>: <a href="https://www.instagram.com/legal/terms/" target="_blank" rel="noopener">Instagram Terms of Use</a></li>
-        <li><strong>Facebook</strong>: <a href="https://www.facebook.com/terms.php" target="_blank" rel="noopener">Facebook Terms of Service</a></li>
-      </ul>
-      <p>You acknowledge that platform policies may change and you are responsible for staying informed of such changes. Violations of platform terms may result in account suspension on those platforms, for which we bear no responsibility.</p>
-    </section>
+</main>
 
-    <section id="tiktok-terms">
-      <h2><span class="sec-num">8</span> TikTok-Specific Terms</h2>
-      <p>By connecting your TikTok account to Người Tỉnh Thức, you agree to and acknowledge the following:</p>
-      <h3>8.1 Authorization Scope</h3>
-      <p>We use the <strong>TikTok Content Posting API</strong> solely to upload and publish our professionally produced, editorially-approved video content to our official TikTok account. All content published through this API has been created, reviewed, and approved by our editorial team prior to publication.</p>
-      <h3>8.2 Content Standards</h3>
-      <p>All videos published to TikTok through our platform meet TikTok's Community Guidelines. Our editorial team reviews every video for compliance with platform policies before it is scheduled for publication.</p>
-      <h3>8.3 Human-Produced Content Standards</h3>
-      <p>We do not use automated tools to generate content. All scripts, voiceovers, and visuals are produced by our in-house editorial and production team. The TikTok API is used exclusively for scheduling and publishing pre-approved, human-produced content.</p>
-      <h3>8.4 TikTok Developer Terms Compliance</h3>
-      <p>Người Tỉnh Thức operates in full compliance with TikTok's Developer Terms of Service. We do not use TikTok API data for purposes beyond content publishing, do not sell TikTok data, and delete access tokens upon account disconnection.</p>
-      <h3>8.5 Publishing Rate Limits</h3>
-      <p>We respect TikTok's rate limits and publish content at a frequency consistent with our editorial calendar — typically a limited number of videos per day. We do not engage in bulk posting or any behavior designed to circumvent platform limits.</p>
-    </section>
-
-    <section id="intellectual-property">
-      <h2><span class="sec-num">9</span> Intellectual Property</h2>
-      <h3>9.1 Our Content</h3>
-      <p>All video content, scripts, graphics, and editorial materials published by Người Tỉnh Thức are our intellectual property or properly licensed for our use. You may not reproduce, distribute, or create derivative works from our content without express written permission.</p>
-      <h3>9.2 Third-Party Assets</h3>
-      <p>Stock footage and imagery used in our productions are licensed under appropriate commercial licenses. All third-party assets are used in compliance with their respective license terms.</p>
-      <h3>9.3 Platform Content</h3>
-      <p>Content published on TikTok, YouTube, Instagram, and Facebook remains subject to each platform's respective terms regarding content rights. We retain editorial ownership of all Người Tỉnh Thức-produced content.</p>
-    </section>
-
-    <section id="disclaimer">
-      <h2><span class="sec-num">10</span> Disclaimers</h2>
-      <div class="info-card warn">
-        <div class="ic-title">⚠️ Disclaimer of Warranties</div>
-        <p style="margin:0;font-size:0.9rem;color:var(--muted)">THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. WE DISCLAIM ALL WARRANTIES INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.</p>
-      </div>
-      <p>Specifically, we do not warrant that:</p>
-      <ul>
-        <li>The Service will be uninterrupted, error-free, or secure at all times</li>
-        <li>Published content will be accurate, complete, or suitable for all purposes</li>
-        <li>Content published through the Service will comply with all applicable platform policies</li>
-        <li>The Service will achieve any specific business outcomes (views, revenue, subscribers)</li>
-        <li>Third-party APIs (TikTok, YouTube, Meta) will remain available or unchanged</li>
-      </ul>
-    </section>
-
-    <section id="liability">
-      <h2><span class="sec-num">11</span> Limitation of Liability</h2>
-      <div class="info-card danger">
-        <div class="ic-title">Limitation of Liability</div>
-        <p style="margin:0;font-size:0.9rem;color:var(--muted)">TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOSS OF PROFITS, DATA, OR REVENUE, ARISING FROM YOUR USE OF OR INABILITY TO USE THE SERVICE.</p>
-      </div>
-      <p>Our total liability to you for any claim arising from the use of the Service shall not exceed the amount you paid us in the 3 months preceding the claim, or $100 USD, whichever is greater.</p>
-      <p>We are not liable for:</p>
-      <ul>
-        <li>Account suspensions or bans imposed by TikTok, YouTube, Instagram, or Facebook</li>
-        <li>Loss of content, views, subscribers, or revenue on any platform</li>
-        <li>Minor errors or inaccuracies in published content</li>
-        <li>Third-party API downtime or changes that affect the Service</li>
-        <li>Unauthorized access to your accounts resulting from your failure to secure credentials</li>
-      </ul>
-    </section>
-
-    <section id="indemnification">
-      <h2><span class="sec-num">12</span> Indemnification</h2>
-      <p>You agree to indemnify, defend, and hold harmless Người Tỉnh Thức and its operators, employees, and agents from any claims, damages, losses, liabilities, costs, and expenses (including reasonable legal fees) arising from:</p>
-      <ul>
-        <li>Your use of the Service in violation of these Terms</li>
-        <li>Content you create or publish through the Service</li>
-        <li>Your violation of any third-party rights, including intellectual property rights</li>
-        <li>Your violation of any applicable law or platform terms of service</li>
-        <li>Your breach of representations or warranties in these Terms</li>
-      </ul>
-    </section>
-
-    <section id="termination">
-      <h2><span class="sec-num">13</span> Termination</h2>
-      <h3>13.1 Termination by You</h3>
-      <p>You may stop using the Service at any time. To disconnect your social media accounts, revoke OAuth access through each platform's settings as described in our Privacy Policy.</p>
-      <h3>13.2 Termination by Us</h3>
-      <p>We reserve the right to suspend or terminate your access to the Service immediately, without prior notice, if you:</p>
-      <ul>
-        <li>Violate these Terms or our Acceptable Use Policy</li>
-        <li>Engage in fraudulent or abusive behavior</li>
-        <li>Use the Service in a manner that harms other users or third parties</li>
-        <li>Violate applicable law</li>
-      </ul>
-      <h3>13.3 Effect of Termination</h3>
-      <p>Upon termination, your right to use the Service ceases immediately. Provisions that by their nature should survive termination (including intellectual property, disclaimers, limitation of liability) will survive.</p>
-    </section>
-
-    <section id="governing-law">
-      <h2><span class="sec-num">14</span> Governing Law &amp; Disputes</h2>
-      <p>These Terms shall be governed by applicable law. Any disputes arising from these Terms or your use of the Service shall first be attempted to be resolved through good-faith negotiation. If negotiation fails, disputes shall be resolved through binding arbitration or the courts of competent jurisdiction.</p>
-      <p>If any provision of these Terms is found to be unenforceable, the remaining provisions will continue in full force and effect.</p>
-    </section>
-
-    <section id="changes">
-      <h2><span class="sec-num">15</span> Changes to Terms</h2>
-      <p>We may update these Terms from time to time. We will notify you of material changes by updating the "Last Updated" date and, where appropriate, by notification within the Application. Your continued use of the Service after changes become effective constitutes your acceptance of the revised Terms.</p>
-      <p>If you do not agree to the revised Terms, you must discontinue use of the Service.</p>
-    </section>
-
-    <section id="contact">
-      <h2><span class="sec-num">16</span> Contact Us</h2>
-      <p>If you have questions about these Terms of Service, please contact us:</p>
-      <div class="contact-box">
-        <p><strong>Người Tỉnh Thức</strong><br><small style="color:var(--muted2)">Kênh chia sẻ tri thức & phát triển bản thân</small></p>
-        <p style="margin-top:12px">📧 Legal inquiries: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
-        <p>📧 General support: <a href="mailto:xoipham68@gmail.com">xoipham68@gmail.com</a></p>
-        <p style="margin-top:16px;font-size:0.85rem;color:var(--muted2)">We aim to respond to all legal inquiries within 30 business days.</p>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<footer>
-  <div class="footer-links">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms of Service</a>
-    <a href="mailto:xoipham68@gmail.com">Contact</a>
-  </div>
-  <p class="footer-copy">© 2025 Người Tỉnh Thức. All rights reserved. Professional content created by experienced subject-matter experts.</p>
-</footer>
+<footer class="site"><div class="wrap">
+  InsightHub — a personal tool operated by an individual creator.
+  <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/deletion.html">Data Deletion</a>
+</div></footer>
 
 </body>
 </html>
